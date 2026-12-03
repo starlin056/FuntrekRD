@@ -6,6 +6,9 @@
     RewriteCond %{HTTPS} off
     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+    # Redirigir /Brokers a /brokers (301) para evitar contenido duplicado
+    RewriteRule ^Brokers(/.*)?$ /brokers$1 [R=301,L]
+
     # Permitir archivos PWA explícitamente
     <Files "manifest.json">
         <IfModule mod_authz_core.c>

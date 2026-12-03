@@ -36,7 +36,7 @@ include APP_ROOT . '/app/views/layouts/navigation.php';
                 <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
 
                 <div class="auth-form-group">
-                    <label class="auth-label"><?= __('auth.email') ?></label>
+                    <label class="auth-label">Correo electrónico</label>
                     <input type="email" class="auth-input" name="email" placeholder="ejemplo@correo.com" required
                         autofocus>
                 </div>

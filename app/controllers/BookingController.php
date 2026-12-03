@@ -3,12 +3,11 @@
 class BookingController extends Controller
 {
     protected $bookingModel;
-    protected $userModel;
 
     public function __construct()
     {
+        parent::__construct();
         $this->bookingModel = new Booking();
-        $this->userModel    = new User();
     }
 
     public function index()
@@ -21,11 +20,6 @@ class BookingController extends Controller
     ===================================================== */
     public function create($type, $itemId)
     {
-        if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
-            $_SESSION['booking_redirect'] = "/reserva/create/{$type}/{$itemId}";
-            $this->redirect('/auth/login');
-        }
-
         $item = $this->getItemDetails($type, $itemId);
         if (!$item) {
             $_SESSION['error'] = 'Servicio no encontrado.';
@@ -39,7 +33,7 @@ class BookingController extends Controller
         ];
 
         $this->view('booking/create', [
-            'title'    => 'Reservar ' . htmlspecialchars($item['name']),
+            'title'    => 'Continuar — ' . htmlspecialchars($item['name']),
             'item'     => $item,
             'type'     => $type,
             'userData' => $userData,
@@ -78,39 +72,6 @@ class BookingController extends Controller
         $paymentMethod = in_array($_POST['payment_method'] ?? '', ['paypal', 'cash'])
             ? $_POST['payment_method']
             : 'paypal';
-
-        // Autologin si no hay sesión activa
-        if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
-            $email        = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);
-            $existingUser = $this->userModel->findBy('email', $email);
-
-            if ($existingUser) {
-                $_SESSION['logged_in']  = true;
-                $_SESSION['user_id']    = $existingUser['id'];
-                $_SESSION['user_name']  = $existingUser['full_name'] ?? $existingUser['username'];
-                $_SESSION['user_email'] = $existingUser['email'];
-                $_SESSION['user_role']  = $existingUser['role'] ?? 'client';
-            } else {
-                $newUserId = $this->userModel->create([
-                    'username'  => substr(explode('@', $email)[0], 0, 50),
-                    'email'     => $email,
-                    'password'  => password_hash(bin2hex(random_bytes(16)), PASSWORD_DEFAULT),
-                    'full_name' => trim($_POST['name']),
-                    'role'      => 'client'
-                ]);
-
-                if (!$newUserId) {
-                    $_SESSION['error'] = 'Error al crear su cuenta.';
-                    $this->redirect($_SERVER['HTTP_REFERER'] ?? '/');
-                }
-
-                $_SESSION['logged_in']  = true;
-                $_SESSION['user_id']    = $newUserId;
-                $_SESSION['user_name']  = trim($_POST['name']);
-                $_SESSION['user_email'] = $email;
-                $_SESSION['user_role']  = 'client';
-            }
-        }
 
         // Fetch item to recalculate price for security
         $item = $this->getItemDetails($_POST['item_type'], (int)$_POST['item_id']);
@@ -157,45 +118,7 @@ class BookingController extends Controller
             $this->redirect($_SERVER['HTTP_REFERER'] ?? '/');
         }
 
-        // Enviar notificación por email (sin bloquear el flujo si falla)
-        if (defined('SEND_EMAILS') && SEND_EMAILS) {
-            $this->sendNewBookingEmail($bookingId);
-        }
-
-        // Redirigir según método de pago
-        if ($paymentMethod === 'cash') {
-            $this->redirect("/reserva/success/{$bookingId}?method=cash");
-        } else {
-            $this->redirectToPayPal(
-                $bookingId,
-                $bookingData['total_price'],
-                $bookingData['customer_name']
-            );
-        }
-
-        // Construir datos de la reserva
-        // TODAS las reservas nacen en pending/pending — el admin confirma
-        $bookingData = [
-            'customer_name'    => trim($_POST['name']),
-            'customer_email'   => filter_var($_POST['email'], FILTER_SANITIZE_EMAIL),
-            'customer_phone'   => trim($_POST['phone'] ?? ''),
-            'travel_date'      => $_POST['travel_date'],
-            'adults'           => max(1, (int)($_POST['adults']   ?? 1)),
-            'children'         => max(0, (int)($_POST['children'] ?? 0)),
-            'special_requests' => trim($_POST['requests'] ?? ''),
-            'item_type'        => $_POST['item_type'],
-            'item_id'          => (int)$_POST['item_id'],
-            'total_price'      => (float)$_POST['total_price'],
-            'status'           => 'pending',          // Siempre pending al crear
-            'payment_status'   => 'pending',          // Siempre pending al crear
-            'payment_method'   => $paymentMethod      // 'cash' o 'paypal'
-        ];
-
-        $bookingId = $this->bookingModel->create($bookingData);
-        if (!$bookingId) {
-            $_SESSION['error'] = 'Error al procesar la reserva. Intente nuevamente.';
-            $this->redirect($_SERVER['HTTP_REFERER'] ?? '/');
-        }
+        $_SESSION['guest_booking_id'] = (int) $bookingId;
 
         // Enviar notificación por email (sin bloquear el flujo si falla)
         if (defined('SEND_EMAILS') && SEND_EMAILS) {
@@ -204,16 +127,14 @@ class BookingController extends Controller
 
         // Redirigir según método de pago
         if ($paymentMethod === 'cash') {
-            // Efectivo: ir directo a página de confirmación
             $this->redirect("/reserva/success/{$bookingId}?method=cash");
-        } else {
-            // PayPal: redirigir a pasarela de pago
-            $this->redirectToPayPal(
-                $bookingId,
-                $bookingData['total_price'],
-                $bookingData['customer_name']
-            );
         }
+
+        $this->redirectToPayPal(
+            $bookingId,
+            $bookingData['total_price'],
+            $bookingData['customer_name']
+        );
     }
 
     /* =====================================================
@@ -221,43 +142,14 @@ class BookingController extends Controller
     ===================================================== */
     public function success($bookingId)
     {
-        if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
-            $this->redirect('/auth/login');
-        }
-
         $booking = $this->bookingModel->findById($bookingId);
 
-        // Seguridad: solo el dueño puede ver su confirmación
-        if (!$booking || $booking['customer_email'] !== $_SESSION['user_email']) {
+        if (!$booking || !$this->canViewBooking($booking, (int) $bookingId)) {
             $_SESSION['error'] = 'Acceso no autorizado.';
-            $this->redirect('/dashboard');
+            $this->redirect('/');
         }
 
-        // Leer método desde la URL (más fiable que leer solo la BD en este punto)
-        // pero siempre validar contra lo guardado en BD
-        $methodFromUrl = $_GET['method'] ?? 'paypal';
-        $methodFromDb  = $booking['payment_method'] ?? 'paypal';
-
-        // El método real es el guardado en BD — la URL solo indica el origen del redirect
-        $paymentMethod = $methodFromDb;
-
-        // Si viene de PayPal (retorno exitoso), actualizar payment_status = 'paid'
-        // El status de la reserva sigue en 'pending' hasta que el admin confirme
-        if ($methodFromUrl === 'paypal' && $methodFromDb === 'paypal') {
-            $this->bookingModel->update($bookingId, [
-                'payment_status' => 'paid'
-            ]);
-            $booking['payment_status'] = 'paid'; // Actualizar array local
-
-            if (defined('SEND_EMAILS') && SEND_EMAILS) {
-                $this->sendPaymentEmail($booking);
-            }
-        }
-
-        $this->view('booking/success', [
-            'booking'        => $booking,
-            'payment_method' => $paymentMethod   // 'cash' o 'paypal' — desde la BD
-        ]);
+        $this->view('booking/success', ['booking' => $booking]);
     }
 
     /* =====================================================
@@ -265,22 +157,13 @@ class BookingController extends Controller
     ===================================================== */
     public function cancel($bookingId)
     {
-        if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
-            $this->redirect('/auth/login');
-        }
-
         $booking = $this->bookingModel->findById($bookingId);
-        if (!$booking || $booking['customer_email'] !== $_SESSION['user_email']) {
+        if (!$booking || !$this->canViewBooking($booking, (int) $bookingId)) {
             $_SESSION['error'] = 'Acceso no autorizado.';
-            $this->redirect('/dashboard');
+            $this->redirect('/');
         }
 
-        $this->bookingModel->update($bookingId, [
-            'status'         => 'cancelled',
-            'payment_status' => 'pending'
-        ]);
-
-        $this->view('booking/cancel', ['bookingId' => $bookingId]);
+        $this->view('booking/cancel', ['booking' => $booking]);
     }
 
     /* =====================================================
@@ -333,15 +216,18 @@ class BookingController extends Controller
         }
     }
 
-    private function sendPaymentEmail($booking)
+    private function canViewBooking(array $booking, int $bookingId): bool
     {
-        try {
-            require_once APP_ROOT . '/app/core/Email.php';
-            $emailService = new Email();
-            $emailService->sendPaymentConfirmation($booking);
-        } catch (Exception $e) {
-            error_log('[BookingController] Email pago: ' . $e->getMessage());
+        if (!empty($_SESSION['logged_in']) && !empty($_SESSION['user_email'])
+            && $booking['customer_email'] === $_SESSION['user_email']) {
+            return true;
         }
+
+        if (!empty($_SESSION['guest_booking_id']) && (int) $_SESSION['guest_booking_id'] === $bookingId) {
+            return true;
+        }
+
+        return false;
     }
 
     /* =====================================================

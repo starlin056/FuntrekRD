@@ -43,14 +43,19 @@ class ExcursionsController
         unset($exc);
 
         $this->view('excursions/index', [
-            'title'       => 'Excursiones en República Dominicana',
-            'excursions'  => $excursions,
-            'categories'  => $this->excursionModel->getCategories(),
-            'priceRange'  => $this->excursionModel->getPriceRange(),
-            'suggestions' => $this->excursionModel->getSearchSuggestions(),
-            'filters'     => $filters,
-            'hasFilters'  => $hasFilters,
-            'totalCount'  => count($excursions),
+            'title'           => 'Excursiones y Tours en Punta Cana y República Dominicana | FunTrek RD',
+            'metaDescription' => 'Vive la aventura en República Dominicana: buggies, snorkel, Isla Saona, safari y más excursiones en Punta Cana con la mejor tarifa y guías certificados.',
+            'canonicalUrl'    => APP_URL . '/excursiones',
+            'ogTitle'         => 'Excursiones y Tours en Punta Cana y República Dominicana | FunTrek RD',
+            'ogDescription'   => 'Vive la aventura en República Dominicana: buggies, snorkel, Isla Saona, safari y más excursiones en Punta Cana con guías certificados.',
+            'ogImage'         => !empty($excursions[0]['image']) ? APP_URL . '/assets/uploads/excursions/' . $excursions[0]['image'] : APP_URL . '/assets/images/logo-mini1.png',
+            'excursions'      => $excursions,
+            'categories'      => $this->excursionModel->getCategories(),
+            'priceRange'      => $this->excursionModel->getPriceRange(),
+            'suggestions'     => $this->excursionModel->getSearchSuggestions(),
+            'filters'         => $filters,
+            'hasFilters'      => $hasFilters,
+            'totalCount'      => count($excursions),
         ]);
     }
 

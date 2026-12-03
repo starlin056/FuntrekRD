@@ -33,8 +33,13 @@ class TransfersController
         unset($tr);
 
         $this->view('transfers/index', [
-            'transfers' => $transfers,
-            'title'     => 'Transfers - Dominican Travel'
+            'transfers'       => $transfers,
+            'title'           => 'Transfers y Traslados Privados en Punta Cana y Aeropuertos RD | FunTrek RD',
+            'metaDescription' => 'Servicio de transporte privado y traslados seguros desde y hacia el Aeropuerto de Punta Cana (PUJ) y Santo Domingo (SDQ). Vehículos cómodos y chóferes puntuales.',
+            'canonicalUrl'    => APP_URL . '/transfers',
+            'ogTitle'         => 'Transfers y Traslados Privados en Punta Cana y Aeropuertos RD | FunTrek RD',
+            'ogDescription'   => 'Transporte privado puntual y seguro en Punta Cana y principales aeropuertos de República Dominicana.',
+            'ogImage'         => APP_URL . '/assets/images/logo-mini1.png',
         ]);
     }
 

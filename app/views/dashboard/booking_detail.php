@@ -1,13 +1,11 @@
-<?php 
+<?php
 $customCss = ['modules/admin-dashboard.css'];
-require_once APP_ROOT . '/app/views/layouts/header.php'; 
-require_once APP_ROOT . '/app/views/layouts/navigation.php'; 
+require_once APP_ROOT . '/app/views/layouts/header.php';
+require_once APP_ROOT . '/app/views/layouts/navigation.php';
 
 // 1. Data derivation & Normalization
 $itemType = $booking['item_type'] ?? 'package';
-$sName = ($itemType === 'package') ? ($booking['package_name'] ?? 'Paquete') :
-    (($itemType === 'excursion') ? ($booking['excursion_name'] ?? 'Excursión') :
-        ($booking['transfer_name'] ?? 'Transfer'));
+$sName = ($itemType === 'package') ? ($booking['package_name'] ?? 'Paquete') : (($itemType === 'excursion') ? ($booking['excursion_name'] ?? 'Excursión') : ($booking['transfer_name'] ?? 'Transfer'));
 
 $sTypeLabel = [
     'package' => 'Paquete Vacacional',
@@ -28,11 +26,23 @@ $statusClass = [
 <style>
     /* Estilos para impresión (Factura) */
     @media print {
-        header, .navbar, footer, .adm-sidebar-sticky, .adm-btn-outline, .adm-new-btn, .no-print, .btn, .breadcrumb-nav {
+
+        header,
+        .navbar,
+        footer,
+        .adm-sidebar-sticky,
+        .adm-btn-outline,
+        .adm-new-btn,
+        .no-print,
+        .btn,
+        .breadcrumb-nav {
             display: none !important;
         }
 
-        body, .adm-page, .container-fluid, .col-lg-9 {
+        body,
+        .adm-page,
+        .container-fluid,
+        .col-lg-9 {
             margin: 0 !important;
             padding: 0 !important;
             width: 100% !important;
@@ -43,7 +53,8 @@ $statusClass = [
             display: block !important;
         }
 
-        .col-lg-8, .col-lg-4 {
+        .col-lg-8,
+        .col-lg-4 {
             width: 100% !important;
             float: none !important;
         }
@@ -73,11 +84,11 @@ $statusClass = [
             font-size: 24px !important;
             margin-bottom: 10px !important;
         }
-        
+
         .print-only {
             display: block !important;
         }
-        
+
         .invoice-header {
             display: flex;
             justify-content: space-between;
@@ -87,7 +98,7 @@ $statusClass = [
             margin-bottom: 30px;
         }
     }
-    
+
     .print-only {
         display: none;
     }
@@ -95,7 +106,7 @@ $statusClass = [
 
 <div class="adm-page">
     <div class="container-fluid animate-fade-in">
-        
+
         <!-- Header de impresión (Solo visible al imprimir) -->
         <div class="print-only invoice-header">
             <div>
@@ -110,7 +121,7 @@ $statusClass = [
         </div>
 
         <div class="row g-4">
-            
+
             <!-- Sidebar -->
             <div class="col-lg-3 no-print">
                 <div class="adm-sidebar-sticky">
@@ -258,7 +269,7 @@ $statusClass = [
                                         <span class="h5 fw-bold mb-0">Total Pagado</span>
                                         <span class="h4 fw-bold mb-0 text-primary">$<?= number_format($booking['total_price'] ?? 0, 2) ?></span>
                                     </div>
-                                    
+
                                     <div class="mt-4 p-3 rounded-3 bg-light text-center">
                                         <p class="small mb-1 text-muted">Estado del Pago</p>
                                         <span class="fw-bold text-<?= ($booking['payment_status'] ?? 'pending') === 'paid' ? 'success' : 'warning' ?>">
@@ -290,7 +301,7 @@ $statusClass = [
                             <h5 class="fw-bold mb-2">¿Necesitas ayuda con tu reserva?</h5>
                             <p class="text-muted small mb-4">Nuestro equipo está disponible 24/7 para asistirte con cualquier cambio.</p>
                             <div class="d-flex justify-content-center gap-3 flex-wrap">
-                                <a href="https://wa.me/18293988953" class="btn btn-success rounded-pill px-4 py-2 shadow-sm" target="_blank">
+                                <a href="https://wa.me/18494570890" class="btn btn-success rounded-pill px-4 py-2 shadow-sm" target="_blank">
                                     <i class="fab fa-whatsapp me-2"></i> WhatsApp
                                 </a>
                                 <a href="<?= APP_URL ?>/contacto" class="btn btn-outline-primary rounded-pill px-4 py-2">
@@ -308,97 +319,101 @@ $statusClass = [
 <div class="no-print" style="margin-bottom: 80px;"></div>
 
 <script>
-function downloadInvoicePDF() {
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF();
+    function downloadInvoicePDF() {
+        const {
+            jsPDF
+        } = window.jspdf;
+        const doc = new jsPDF();
 
-    // Configuración de fuentes y colores (simplificado para jsPDF)
-    doc.setFont("helvetica", "bold");
-    doc.setTextColor(0, 119, 182);
-    doc.setFontSize(22);
-    doc.text("FUNTREK RD", 20, 30);
+        // Configuración de fuentes y colores (simplificado para jsPDF)
+        doc.setFont("helvetica", "bold");
+        doc.setTextColor(0, 119, 182);
+        doc.setFontSize(22);
+        doc.text("FUNTREK RD", 20, 30);
 
-    doc.setFontSize(10);
-    doc.setTextColor(100);
-    doc.setFont("helvetica", "normal");
-    doc.text("Agencia de Viajes y Tours", 20, 37);
+        doc.setFontSize(10);
+        doc.setTextColor(100);
+        doc.setFont("helvetica", "normal");
+        doc.text("Agencia de Viajes y Tours", 20, 37);
 
-    doc.setFontSize(18);
-    doc.setTextColor(0);
-    doc.text("FACTURA DE RESERVA", 130, 30);
+        doc.setFontSize(18);
+        doc.setTextColor(0);
+        doc.text("FACTURA DE RESERVA", 130, 30);
 
-    doc.setFontSize(10);
-    doc.text("Referencia: <?= $booking['booking_reference'] ?? '#' . $booking['id'] ?>", 130, 37);
-    doc.text("Fecha Emisión: <?= date('d/m/Y') ?>", 130, 42);
+        doc.setFontSize(10);
+        doc.text("Referencia: <?= $booking['booking_reference'] ?? '#' . $booking['id'] ?>", 130, 37);
+        doc.text("Fecha Emisión: <?= date('d/m/Y') ?>", 130, 42);
 
-    // Línea separadora
-    doc.setDrawColor(0);
-    doc.setLineWidth(0.5);
-    doc.line(20, 50, 190, 50);
+        // Línea separadora
+        doc.setDrawColor(0);
+        doc.setLineWidth(0.5);
+        doc.line(20, 50, 190, 50);
 
-    // Datos del Cliente
-    doc.setFontSize(12);
-    doc.setFont("helvetica", "bold");
-    doc.text("Cliente:", 20, 65);
-    doc.setFont("helvetica", "normal");
-    doc.text("<?= htmlspecialchars($_SESSION['user_name'] ?? 'Usuario') ?>", 40, 65);
-    doc.text("<?= htmlspecialchars($_SESSION['user_email'] ?? '') ?>", 40, 70);
+        // Datos del Cliente
+        doc.setFontSize(12);
+        doc.setFont("helvetica", "bold");
+        doc.text("Cliente:", 20, 65);
+        doc.setFont("helvetica", "normal");
+        doc.text("<?= htmlspecialchars($_SESSION['user_name'] ?? 'Usuario') ?>", 40, 65);
+        doc.text("<?= htmlspecialchars($_SESSION['user_email'] ?? '') ?>", 40, 70);
 
-    // Detalles del Servicio
-    doc.setFillColor(245, 245, 245);
-    doc.rect(20, 80, 170, 10, 'F');
-    doc.setFont("helvetica", "bold");
-    doc.text("DETALLES DEL SERVICIO", 25, 87);
+        // Detalles del Servicio
+        doc.setFillColor(245, 245, 245);
+        doc.rect(20, 80, 170, 10, 'F');
+        doc.setFont("helvetica", "bold");
+        doc.text("DETALLES DEL SERVICIO", 25, 87);
 
-    doc.setFont("helvetica", "normal");
-    doc.text("Servicio:", 20, 100);
-    doc.setFont("helvetica", "bold");
-    doc.text("<?= addslashes($sName) ?>", 50, 100);
-    
-    doc.setFont("helvetica", "normal");
-    doc.text("Tipo:", 20, 110);
-    doc.text("<?= $sTypeLabel ?>", 50, 110);
+        doc.setFont("helvetica", "normal");
+        doc.text("Servicio:", 20, 100);
+        doc.setFont("helvetica", "bold");
+        doc.text("<?= addslashes($sName) ?>", 50, 100);
 
-    doc.text("Fecha Viaje:", 20, 120);
-    doc.text("<?= date('d M, Y', strtotime($booking['travel_date'] ?? $booking['booking_date'])) ?>", 50, 120);
+        doc.setFont("helvetica", "normal");
+        doc.text("Tipo:", 20, 110);
+        doc.text("<?= $sTypeLabel ?>", 50, 110);
 
-    doc.text("Asistentes:", 20, 130);
-    doc.text("<?= $booking['adults'] ?> Adulto(s) <?= $booking['children'] > 0 ? '+ ' . $booking['children'] . ' Niños' : '' ?>", 50, 130);
+        doc.text("Fecha Viaje:", 20, 120);
+        doc.text("<?= date('d M, Y', strtotime($booking['travel_date'] ?? $booking['booking_date'])) ?>", 50, 120);
 
-    doc.text("Método Pago:", 20, 140);
-    doc.text("<?= ucfirst($booking['payment_method']) ?>", 50, 140);
+        doc.text("Asistentes:", 20, 130);
+        doc.text("<?= $booking['adults'] ?> Adulto(s) <?= $booking['children'] > 0 ? '+ ' . $booking['children'] . ' Niños' : '' ?>", 50, 130);
 
-    // Resumen de Pago
-    doc.setFillColor(245, 245, 245);
-    doc.rect(20, 155, 170, 10, 'F');
-    doc.setFont("helvetica", "bold");
-    doc.text("RESUMEN DE PAGO", 25, 162);
+        doc.text("Método Pago:", 20, 140);
+        doc.text("<?= ucfirst($booking['payment_method']) ?>", 50, 140);
 
-    doc.setFont("helvetica", "normal");
-    doc.text("Subtotal:", 130, 175);
-    doc.text("$<?= number_format($booking['total_price'], 2) ?>", 170, 175);
-    
-    doc.text("Impuestos:", 130, 182);
-    doc.text("Incluido", 170, 182);
+        // Resumen de Pago
+        doc.setFillColor(245, 245, 245);
+        doc.rect(20, 155, 170, 10, 'F');
+        doc.setFont("helvetica", "bold");
+        doc.text("RESUMEN DE PAGO", 25, 162);
 
-    doc.setDrawColor(200);
-    doc.line(130, 187, 190, 187);
-    
-    doc.setFontSize(14);
-    doc.setFont("helvetica", "bold");
-    doc.setTextColor(0, 119, 182);
-    doc.text("TOTAL:", 130, 197);
-    doc.text("$<?= number_format($booking['total_price'], 2) ?>", 170, 197);
+        doc.setFont("helvetica", "normal");
+        doc.text("Subtotal:", 130, 175);
+        doc.text("$<?= number_format($booking['total_price'], 2) ?>", 170, 175);
 
-    // Footer del PDF
-    doc.setFontSize(8);
-    doc.setTextColor(150);
-    doc.setFont("helvetica", "italic");
-    doc.text("Gracias por elegir FUNTREK RD. ¡Disfruta tu viaje!", 105, 280, { align: "center" });
+        doc.text("Impuestos:", 130, 182);
+        doc.text("Incluido", 170, 182);
 
-    // Descargar
-    doc.save("Factura_Funtrek_<?= $booking['booking_reference'] ?? $booking['id'] ?>.pdf");
-}
+        doc.setDrawColor(200);
+        doc.line(130, 187, 190, 187);
+
+        doc.setFontSize(14);
+        doc.setFont("helvetica", "bold");
+        doc.setTextColor(0, 119, 182);
+        doc.text("TOTAL:", 130, 197);
+        doc.text("$<?= number_format($booking['total_price'], 2) ?>", 170, 197);
+
+        // Footer del PDF
+        doc.setFontSize(8);
+        doc.setTextColor(150);
+        doc.setFont("helvetica", "italic");
+        doc.text("Gracias por elegir FUNTREK RD. ¡Disfruta tu viaje!", 105, 280, {
+            align: "center"
+        });
+
+        // Descargar
+        doc.save("Factura_Funtrek_<?= $booking['booking_reference'] ?? $booking['id'] ?>.pdf");
+    }
 </script>
 
 <?php require_once APP_ROOT . '/app/views/layouts/footer.php'; ?>

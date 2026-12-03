@@ -2,39 +2,16 @@
 <?php require_once APP_ROOT . '/app/views/layouts/header.php'; ?>
 <?php require_once APP_ROOT . '/app/views/layouts/navigation.php'; ?>
 
-<!-- =====================================================
-     MARQUEE SOCIAL
-===================================================== -->
-<div class="social-marquee" aria-label="Mensaje de impacto social">
-    <div class="marquee-track">
-        <div class="marquee-group">
-            <span class="marquee-item"><i class="fas fa-heart text-danger me-2"></i>Por cada reserva, una familia recibe
-                alimentos 🍽️</span>
-            <span class="marquee-item"><i class="fas fa-seedling text-success me-2"></i>Viaja con propósito: tu aventura
-                transforma vidas ✨</span>
-            <span class="marquee-item"><i class="fas fa-hand-holding-heart text-warning me-2"></i>Cada paquete = comidas
-                para familias en RD ❤️</span>
-            <span class="marquee-item"><i class="fas fa-globe-americas text-info me-2"></i>Turismo responsable que
-                construye futuro 🌎</span>
-        </div>
-        <div class="marquee-group" aria-hidden="true">
-            <span class="marquee-item"><i class="fas fa-heart text-danger me-2"></i>Por cada reserva, una familia recibe
-                alimentos 🍽️</span>
-            <span class="marquee-item"><i class="fas fa-seedling text-success me-2"></i>Viaja con propósito: tu aventura
-                transforma vidas ✨</span>
-            <span class="marquee-item"><i class="fas fa-hand-holding-heart text-warning me-2"></i>Cada paquete = comidas
-                para familias en RD ❤️</span>
-            <span class="marquee-item"><i class="fas fa-globe-americas text-info me-2"></i>Turismo responsable que
-                construye futuro 🌎</span>
-        </div>
-    </div>
-</div>
-
+<?php
+$heroPhotos = $heroPhotos ?? [];
+$heroPhotoFirst = $heroPhotos[0] ?? (APP_URL . '/assets/images/logo-mini1.png');
+$destinosHref = APP_URL . '/excursiones';
+?>
 <!-- =====================================================
      HERO SECTION
 ===================================================== -->
 <section class="hero-section" id="heroSection">
-    <div class="hero-bg-parallax" id="heroBg"></div>
+    <div class="hero-bg-parallax" id="heroBg" style="background-image: linear-gradient(135deg, rgba(0, 28, 52, .85) 0%, rgba(0, 100, 160, .65) 55%, rgba(0, 165, 200, .45) 100%), url('<?= htmlspecialchars($heroPhotoFirst, ENT_QUOTES, 'UTF-8') ?>');"></div>
     <div class="hero-grain" aria-hidden="true"></div>
     <canvas class="bubble-canvas" id="bubbleCanvas" aria-hidden="true"></canvas>
 
@@ -44,12 +21,12 @@
                 <div class="eyebrow-chip" data-anim="fadeUp" data-delay="0">
                     <span class="chip-pulse"></span>
                     <i class="fas fa-map-marker-alt"></i>
-                    <span><?= Translator::getInstance()->get('hero_country') ?></span>
+                    <span>República Dominicana</span>
                 </div>
                 <h1 class="hero-title" data-anim="fadeUp" data-delay="120">
-                    <span class="hero-title-line"><?= Translator::getInstance()->get('hero_title') ?></span>
+                    <span class="hero-title-line">Descubre la Magia</span>
                     <span class="hero-title-wave">
-                        <?= Translator::getInstance()->get('hero_country') ?>
+                        República Dominicana
                         <svg class="title-underline" viewBox="0 0 300 18" preserveAspectRatio="none">
                             <defs>
                                 <linearGradient id="underlineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -64,12 +41,12 @@
                     </span>
                 </h1>
                 <p class="hero-subtitle" data-anim="fadeUp" data-delay="240">
-                    <?= Translator::getInstance()->get('hero_subtitle') ?></p>
+                    Tours, excursiones y transfers con atención personalizada en todo el país.</p>
 
-                <div class="hero-cta-row" data-anim="fadeUp" data-delay="360">
+                <div class="hero-cta-row hero-cta-visible">
                     <a href="#paquetes" class="btn-primary-hero">
                         <span class="btn-content">
-                            <span><?= Translator::getInstance()->get('view_packages') ?></span>
+                            <span>Ver tours</span>
                             <span class="btn-arrow">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2.5">
@@ -78,15 +55,15 @@
                             </span>
                         </span>
                     </a>
-                    <a href="#destinos" class="btn-ghost-hero">
-                        <i class="fas fa-compass me-2"></i><?= Translator::getInstance()->get('destinations') ?>
+                    <a href="<?= htmlspecialchars($destinosHref, ENT_QUOTES, 'UTF-8') ?>" class="btn-ghost-hero">
+                        <i class="fas fa-compass me-2"></i>Destinos
                     </a>
                 </div>
 
                 <div class="hero-stats" data-anim="fadeUp" data-delay="480">
                     <div class="hstat">
                         <div class="hstat-row"><span class="hstat-num" data-target="500" data-suffix="+">0</span></div>
-                        <span class="hstat-label">Paquetes</span>
+                        <span class="hstat-label">Tours</span>
                     </div>
                     <div class="hstat-sep"></div>
                     <div class="hstat">
@@ -114,7 +91,7 @@
                     <div class="img-frame">
                         <div class="img-frame-inner">
                             <img id="heroFrontImg"
-                                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+                                src="<?= htmlspecialchars($heroPhotoFirst, ENT_QUOTES, 'UTF-8') ?>"
                                 alt="República Dominicana" class="hero-photo" loading="eager">
                             <div class="img-shimmer"></div>
                         </div>
@@ -193,16 +170,16 @@
 <section id="paquetes" class="packages-modern">
     <div class="container">
         <div class="section-header" data-animate="fade-up">
-            <span class="section-eyebrow">Exclusivos para ti</span>
-            <h2 class="section-title"><?= Translator::getInstance()->get('featured_packages') ?></h2>
-            <p class="section-subtitle"><?= Translator::getInstance()->get('best_experiences') ?></p>
+            <span class="section-eyebrow">Para ti</span>
+            <h2 class="section-title">Excursiones para ti</h2>
+            <p class="section-subtitle">Las mejores experiencias seleccionadas para ti</p>
         </div>
 
         <div class="sera-carousel-wrapper" id="seraCarousel">
             <ul class="sera-carousel" id="seraCarouselList">
                 <?php if (!empty($featuredPackages)): ?>
                     <?php foreach ($featuredPackages as $i => $package):
-                        $category = strtolower(trim($package['category'] ?? ''));
+                        $category = strtolower(trim((string)($package['category'] ?? '')));
                         $catColors = [
                             'playa' => '#00B4D8',
                             'aventura' => '#E63946',
@@ -214,26 +191,36 @@
                             'naturaleza' => '#2EC4B6'
                         ];
                         $catColor = $catColors[$category] ?? '#0077B6';
+                        $pkgName = (string)($package['name'] ?? 'Tour');
+                        $slug = !empty($package['slug']) ? (string)$package['slug'] : (string)$package['id'];
                         $imageUrl = !empty($package['image'])
-                            ? APP_URL . '/assets/uploads/packages/' . htmlspecialchars($package['image'])
-                            : 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80';
-                        ?>
+                            ? APP_URL . '/assets/uploads/packages/' . rawurlencode((string)$package['image'])
+                            : (APP_URL . '/assets/images/logo-mini1.png');
+                    ?>
                         <li class="sera-carousel-item <?= $i === 0 ? 'active' : '' ?>" data-index="<?= $i ?>"
                             aria-current="<?= $i === 0 ? 'true' : 'false' ?>">
                             <div class="sera-card">
                                 <div class="sera-card-image">
-                                    <img src="<?= $imageUrl ?>" alt="<?= htmlspecialchars($package['name']) ?>"
+                                    <img src="<?= htmlspecialchars($imageUrl, ENT_QUOTES, 'UTF-8') ?>"
+                                        alt="<?= htmlspecialchars($pkgName, ENT_QUOTES, 'UTF-8') ?>"
                                         loading="<?= $i < 2 ? 'eager' : 'lazy' ?>">
                                     <div class="sera-card-overlay"></div>
                                 </div>
                                 <div class="sera-card-content">
-                                    <span class="sera-card-category" style="--cat-color: <?= $catColor ?>">
-                                        <?= htmlspecialchars($package['category'] ?? '') ?>
-                                    </span>
-                                    <h3 class="sera-card-title"><?= htmlspecialchars($package['name']) ?></h3>
-                                    <a href="<?= APP_URL ?>/paquetes#pkg-<?= $package['id'] ?>" class="sera-card-link">
-                                        Ver detalles <i class="fas fa-arrow-right"></i>
-                                    </a>
+                                    <?php if ($category !== ''): ?>
+                                        <span class="sera-card-category" style="--cat-color: <?= htmlspecialchars($catColor, ENT_QUOTES, 'UTF-8') ?>">
+                                            <?= htmlspecialchars($category, ENT_QUOTES, 'UTF-8') ?>
+                                        </span>
+                                    <?php endif; ?>
+                                    <h3 class="sera-card-title"><?= htmlspecialchars($pkgName, ENT_QUOTES, 'UTF-8') ?></h3>
+                                    <div class="sera-card-actions">
+                                        <a href="<?= APP_URL ?>/paquetes/<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>" class="sera-card-link">
+                                            Ver detalles <i class="fas fa-arrow-right"></i>
+                                        </a>
+                                        <a href="<?= APP_URL ?>/carrito/add/package/<?= (int) $package['id'] ?>" class="sera-card-add">
+                                            <i class="fas fa-cart-plus"></i> Añadir
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
                         </li>
@@ -243,7 +230,7 @@
                         <div class="sera-card">
                             <div class="sera-card-placeholder">
                                 <i class="fas fa-suitcase"></i>
-                                <p><?= Translator::getInstance()->get('no_packages') ?></p>
+                                <p>No hay tours destacados disponibles en este momento.</p>
                             </div>
                         </div>
                     </li>
@@ -252,11 +239,11 @@
 
             <?php if (!empty($featuredPackages) && count($featuredPackages) > 1): ?>
                 <div class="sera-carousel-controls">
-                    <button class="sera-nav-btn sera-prev" aria-label="Anterior">
+                    <button class="sera-nav-btn sera-prev" type="button" aria-label="Anterior">
                         <i class="fas fa-chevron-left"></i>
                     </button>
                     <div class="sera-indicators" id="seraIndicators"></div>
-                    <button class="sera-nav-btn sera-next" aria-label="Siguiente">
+                    <button class="sera-nav-btn sera-next" type="button" aria-label="Siguiente">
                         <i class="fas fa-chevron-right"></i>
                     </button>
                 </div>
@@ -265,7 +252,7 @@
 
         <div class="packages-cta" data-animate="fade-up">
             <a href="<?= APP_URL ?>/paquetes" class="btn-view-all">
-                <span>Ver todos los paquetes</span>
+                <span>Ver todos los tours</span>
                 <i class="fas fa-arrow-right-long"></i>
             </a>
         </div>
@@ -313,7 +300,7 @@
      FLOATING WHATSAPP
 ===================================================== -->
 <div class="whatsapp-float-container">
-    <a href="https://wa.me/18293988953?text=Hello%20FunTrek%20RD,%20I%20would%20like%20more%20information"
+    <a href="https://wa.me/18494570890?text=Hello%20FunTrek%20RD,%20I%20would%20like%20more%20information"
         target="_blank"
         class="whatsapp-float-btn">
         <i class="fab fa-whatsapp"></i>
@@ -328,7 +315,7 @@
      JAVASCRIPT UNIFICADO Y OPTIMIZADO (sin Lightswind)
 ===================================================== -->
 <script>
-    (function () {
+    (function() {
         'use strict';
         const prm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -448,11 +435,8 @@
         function initImgRotation() {
             const img = document.getElementById('heroFrontImg');
             if (!img) return;
-            const srcs = [
-                'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=900&q=80',
-                'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80',
-                'https://images.unsplash.com/photo-1559494007-9f5847c49d94?auto=format&fit=crop&w=900&q=80'
-            ];
+            const srcs = <?= json_encode(array_values($heroPhotos), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
+            if (!srcs || srcs.length < 2) return;
             let idx = 0;
             setInterval(() => {
                 idx = (idx + 1) % srcs.length;
@@ -539,7 +523,10 @@
 
             // Click on items
             items.forEach((item, idx) => {
-                item.addEventListener('click', () => setActiveItem(idx));
+                item.addEventListener('click', (event) => {
+                    if (event.target.closest('a')) return;
+                    setActiveItem(idx);
+                });
             });
 
             // Navigation buttons

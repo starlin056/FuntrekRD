@@ -1,12 +1,56 @@
-# Dominican Travel - Git Ignore
-/logs/*.log
-/public/assets/uploads/excursions/*
-/public/assets/uploads/packages/*
-/public/assets/uploads/transfers/*
-/public/assets/uploads/proposals/*
-/public/uploads/*
-config/config.php
-# Ignorar archivos del sistema
+# Configuración de entorno y material de autenticación
+/config/config.php
+/.env
+/.env.*
+!/.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Datos de operación y respaldos
+/logs/*
+!/logs/.gitkeep
+*.log
+/backups/
+/dumps/
+*.sql
+*.sql.*
+*.dump
+*.sqlite
+*.sqlite3
+!/database/schema.sql
+!/database/migrations/**/*.sql
+/public/uploads/
+/public/assets/uploads/*
+!/public/assets/uploads/fotos/
+/public/assets/uploads/fotos/*
+!/public/assets/uploads/fotos/.gitkeep
+
+# Dependencias instaladas y herramientas locales
+/vendor/
+/node_modules/
+/.idea/
+/.vscode/
+/.agents/
+/.codex/
+/.claude/
+/.cursor/
+/.gemini/
+/.windsurf/
+.aider.chat.history.md
+.aider.input.history
+.aider.tags.cache.v*/
+
+# Archivos de trabajo y duplicados fuera del directorio público
+/Captura de pantalla_*.jpeg
+/googlefad57a633374b113.html
+/*.zip
+/*.tar.gz
+*.bak
+*.orig
+*.swp
+*.tmp
 .DS_Store
 Thumbs.db
-*.tmp
+Desktop.ini

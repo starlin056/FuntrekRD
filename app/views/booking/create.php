@@ -21,13 +21,13 @@ $isExcursion = ($type === 'excursion');
                     <li class="breadcrumb-item"><a href="<?= APP_URL ?>/transfers"
                             style="color:var(--c-ocean)">Transfers</a></li>
                 <?php elseif ($isPackage): ?>
-                    <li class="breadcrumb-item"><a href="<?= APP_URL ?>/paquetes" style="color:var(--c-ocean)">Paquetes</a>
+                    <li class="breadcrumb-item"><a href="<?= APP_URL ?>/paquetes" style="color:var(--c-ocean)">Tours</a>
                     </li>
                 <?php else: ?>
                     <li class="breadcrumb-item"><a href="<?= APP_URL ?>/excursions"
                             style="color:var(--c-ocean)">Excursiones</a></li>
                 <?php endif; ?>
-                <li class="breadcrumb-item active" style="color:var(--c-muted)">Reservar</li>
+                <li class="breadcrumb-item active" style="color:var(--c-muted)">Continuar</li>
             </ol>
         </nav>
 
@@ -42,12 +42,13 @@ $isExcursion = ($type === 'excursion');
 
             <!-- ======= FORMULARIO ======= -->
             <div class="bk-card">
-                <h1 class="bk-title">Completar reserva</h1>
-                <p class="bk-sub">Completa los datos del viajero y elige tu forma de pago.</p>
+                <h1 class="bk-title">Continuar con tu experiencia</h1>
+                <p class="bk-sub">Completa tus datos y elige cómo quieres continuar (sin registro obligatorio).</p>
 
                 <form method="POST" action="<?= APP_URL ?>/reserva/process" id="bookingForm">
 
                     <!-- Campos ocultos -->
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                     <input type="hidden" name="item_type" value="<?= htmlspecialchars($type) ?>">
                     <input type="hidden" name="item_id" value="<?= (int) $item['id'] ?>">
                     <input type="hidden" name="total_price" id="totalPriceField"
@@ -253,7 +254,7 @@ $isExcursion = ($type === 'excursion');
                         <span class="bk-sum-val" id="valChildren"></span>
                     </div>
                     <div class="bk-sum-row bk-sum-total">
-                        <span>Total a pagar</span>
+                        <span>Total estimado</span>
                         <span id="totalDisplay">$<?= number_format($basePrice, 2) ?></span>
                     </div>
                 </div>
@@ -366,7 +367,7 @@ $isExcursion = ($type === 'excursion');
 
             if (method === 'cash') {
                 submitBtn.className = 'bk-btn bk-btn-cash';
-                submitBtn.innerHTML = '<i class="fas fa-money-bill-wave"></i> Confirmar reserva (efectivo)';
+                submitBtn.innerHTML = '<i class="fas fa-money-bill-wave"></i> Continuar (efectivo)';
             } else {
                 submitBtn.className = 'bk-btn bk-btn-paypal';
                 submitBtn.innerHTML = '<i class="fab fa-paypal"></i> Continuar a PayPal';

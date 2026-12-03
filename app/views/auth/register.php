@@ -1,6 +1,6 @@
 <?php
 // app/views/auth/register.php
-$title = __('auth.register.title') ?? 'Crear Cuenta';
+$title = 'Crear cuenta';
 $customCss = ['modules/auth.css'];
 require_once APP_ROOT . '/app/views/layouts/header.php';
 include APP_ROOT . '/app/views/layouts/navigation.php';
@@ -26,24 +26,24 @@ include APP_ROOT . '/app/views/layouts/navigation.php';
 
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label class="auth-label"><?= __('auth.full_name') ?></label>
+                        <label class="auth-label">Nombre completo</label>
                         <input type="text" class="auth-input" name="full_name" placeholder="Tu nombre..." required>
                     </div>
                     <div class="col-md-6 mb-3">
-                        <label class="auth-label"><?= __('auth.username') ?></label>
+                        <label class="auth-label">Usuario</label>
                         <input type="text" class="auth-input" name="username" placeholder="Usuario..." required>
                     </div>
                 </div>
 
                 <div class="auth-form-group">
-                    <label class="auth-label"><?= __('auth.email') ?></label>
+                    <label class="auth-label">Correo electrónico</label>
                     <input type="email" class="auth-input" name="email" placeholder="correo@ejemplo.com" required>
                 </div>
 
                 <div class="row">
                     <!-- Contraseña -->
                     <div class="col-md-6 mb-4">
-                        <label class="auth-label"><?= __('auth.password') ?></label>
+                        <label class="auth-label">Contraseña</label>
                         <input type="password" id="password" class="auth-input" name="password" placeholder="••••••••"
                             required>
 
@@ -76,7 +76,7 @@ include APP_ROOT . '/app/views/layouts/navigation.php';
 
                     <!-- Confirmar -->
                     <div class="col-md-6 mb-4">
-                        <label class="auth-label"><?= __('auth.confirm_password') ?></label>
+                        <label class="auth-label">Confirmar contraseña</label>
                         <input type="password" id="confirm_password" class="auth-input" name="confirm_password"
                             placeholder="••••••••" required>
                         <div id="pwd-match-msg" class="auth-match-msg"></div>
@@ -90,15 +90,15 @@ include APP_ROOT . '/app/views/layouts/navigation.php';
 
                 <button type="submit" class="auth-btn" id="submitBtn">
                     <i class="fas fa-user-plus"></i>
-                    <?= __('auth.register.button') ?>
+                    Crear cuenta
                 </button>
             </form>
 
             <div class="auth-footer">
                 <p>
-                    <?= __('auth.register.have_account') ?>
+                    ¿Ya tienes cuenta?
                     <a href="<?= APP_URL ?>/auth/login" class="auth-link">
-                        <?= __('auth.register.login_here') ?>
+                        Inicia sesión aquí
                     </a>
                 </p>
             </div>

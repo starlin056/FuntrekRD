@@ -13,8 +13,13 @@ class ContactController extends Controller
         }
 
         $this->view('contact/index', [
-            'title'    => 'Contacto - Dominican Travel',
-            'whatsapp' => $this->whatsapp
+            'title'           => 'Contacto y Reservas | FunTrek RD - Agencia de Viajes en Punta Cana',
+            'metaDescription' => 'Contáctanos para planificar tus vacaciones, cotizar traslados o reservar excursiones en República Dominicana. Asistencia personalizada directa vía WhatsApp y correo.',
+            'canonicalUrl'    => APP_URL . '/contacto',
+            'ogTitle'         => 'Contacto y Reservas | FunTrek RD - Agencia de Viajes en Punta Cana',
+            'ogDescription'   => 'Planifica tus vacaciones, cotiza traslados o reserva excursiones en República Dominicana con FunTrek RD.',
+            'ogImage'         => APP_URL . '/assets/images/logo-mini1.png',
+            'whatsapp'        => $this->whatsapp
         ]);
     }
 

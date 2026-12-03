@@ -5,14 +5,14 @@ return [
     // NAVEGACIÓN
     // =========================================================
     'nav_home'       => 'Inicio',
-    'nav_packages'   => 'Circuitos',
+    'nav_packages'   => 'Tours',
     'nav_excursions' => 'Excursiones',
     'nav_transfers'  => 'Transfers',
     'nav_contact'    => 'Contacto',
     'nav_brokers'    => 'Brokers',
     'nav_login'      => 'Iniciar Sesión',
     'nav_logout'     => 'Cerrar Sesión',
-    'nav.packages'   => 'Circuitos',
+    'nav.packages'   => 'Tours',
     'nav.excursions' => 'Excursiones',
     'nav.transfers'  => 'Transfers',
     'nav.login'      => 'Iniciar Sesión',
@@ -347,7 +347,7 @@ return [
     // REAL STATE / BROKERS
     // =========================================================
     'brokers_title'      => 'Brokers',
-    'brokers_subtitle'   => 'Arquiere tu propiedad en la República Dominicana.',
+    'brokers_subtitle'   => 'Adquiere tu propiedad en la República Dominicana.',
     'brokers.benefit2'   => 'Acceso a paquetes y promociones exclusivas',
     'brokers_offer'      => 'Lo que ofrecemos:',
     'buy_property_guide' => 'Guía para comprar propiedad en República Dominicana',

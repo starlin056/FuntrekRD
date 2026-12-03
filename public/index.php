@@ -45,6 +45,7 @@ require_once APP_ROOT . '/app/core/Translator.php';
 require_once APP_ROOT . '/app/core/Controller.php';
 require_once APP_ROOT . '/app/core/Email.php';
 require_once APP_ROOT . '/app/core/Model.php';
+require_once APP_ROOT . '/app/core/Cart.php';
 
 // =====================================================
 // 6. TRADUCTOR (INICIALIZAR + RECARGAR)
@@ -112,12 +113,20 @@ $controllerMap = [
     'brokers'     => 'BrokersController',
     'reserva'     => 'BookingController',
     'booking'     => 'BookingController',
+    'carrito'     => 'CartController',
+    'cart'        => 'CartController',
     'auth'        => 'AuthController',
     'dashboard'   => 'DashboardController',
     'admin'       => 'AdminController',
 ];
 
 $controllerKey = strtolower($urlParts[0] ?? 'home');
+
+// Redirección canónica 301 de /Brokers a /brokers para eliminar contenido duplicado
+if (isset($urlParts[0]) && strcasecmp($urlParts[0], 'brokers') === 0 && $urlParts[0] !== 'brokers') {
+    header("Location: " . APP_URL . "/brokers", true, 301);
+    exit;
+}
 
 // ✅ Routing especial para API de Custom Requests
 if ($controllerKey === 'api' && isset($urlParts[1]) && $urlParts[1] === 'custom-requests') {
@@ -130,6 +139,12 @@ elseif ($controllerKey === 'admin' && isset($urlParts[1])) {
     $controllerName = $controllerMap[$controllerKey] ?? 'AdminController';
     $action = $urlParts[1];
     $params = array_slice($urlParts, 2);
+}
+// Routing para paquetes individuales (/paquetes/{slug} o /paquetes/detalle/{slug})
+elseif (($controllerKey === 'paquetes' || $controllerKey === 'packages') && isset($urlParts[1])) {
+    $controllerName = 'PaquetesController';
+    $action = 'detalle';
+    $params = ($urlParts[1] === 'detalle' || $urlParts[1] === 'ver') ? array_slice($urlParts, 2) : [$urlParts[1]];
 }
 // Routing estándar
 else {

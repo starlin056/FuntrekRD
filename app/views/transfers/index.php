@@ -46,7 +46,7 @@ function renderTrCard(array $tr, bool $highlighted = false): string
   $veh = htmlspecialchars($tr['vehicle_type'] ?? 'Privado');
   $pax = (int) ($tr['max_passengers'] ?? 0);
   $id = (int) $tr['id'];
-  $url = $appUrl . '/reserva/create/transfer/' . $id;
+  $url = $appUrl . '/carrito/add/transfer/' . $id;
   $hClass = $highlighted ? ' tr-card--highlight' : '';
   $gallery = [];
   if (!empty($tr['gallery'])) {
@@ -90,7 +90,7 @@ function renderTrCard(array $tr, bool $highlighted = false): string
             <span><?= ($tr['price_type'] ?? 'paquete') === 'persona' ? 'por persona' : 'Precio por trayecto' ?></span>
             <strong>$<?= $price ?></strong>
           </div>
-          <a href="<?= $url ?>" class="tr-overlay-btn">Reservar ahora →</a>
+          <a href="<?= $url ?>" class="tr-overlay-btn">Añadir →</a>
         </div>
       </div>
       <div class="tr-card-body">
@@ -133,7 +133,7 @@ function renderTrCard(array $tr, bool $highlighted = false): string
             <strong class="tr-price">$<?= $price ?></strong>
           </div>
           <a href="<?= $url ?>" class="tr-reserve-btn">
-            <i class="fas fa-calendar-plus me-1"></i>Reservar
+            <i class="fas fa-cart-plus me-1"></i>Añadir
           </a>
         </div>
       </div>
@@ -478,7 +478,7 @@ function renderTrCard(array $tr, bool $highlighted = false): string
       var adultsCount = parseInt(paxAdultDisp.textContent) || 1;
       var childrenCount = parseInt(paxChildDisp.textContent) || 0;
       var id = tr.id;
-      var url = APP_URL_JS + '/reserva/create/transfer/' + id + '?adults=' + adultsCount + '&children=' + childrenCount;
+      var url = APP_URL_JS + '/carrito/add/transfer/' + id + '?adults=' + adultsCount + '&children=' + childrenCount;
       var hClass = isFirst ? ' tr-card--highlight' : '';
       var badge = isFirst ? '<div class="tr-card-match-badge"><i class="fas fa-check-circle me-1"></i>Tu ruta exacta</div>' : '';
       
@@ -509,7 +509,7 @@ function renderTrCard(array $tr, bool $highlighted = false): string
           '<button type="button" class="tr-gallery-btn" data-id="' + tr.id + '"><i class="fas fa-images"></i> ' + (tr.gallery.length + (tr.image ? 1 : 0)) + ' fotos</button>' : '') +
         '<div class="tr-card-overlay">' +
         '<div class="tr-overlay-price"><span>' + ((tr.price_type === 'persona') ? 'por persona' : 'Precio por trayecto') + '</span><strong>$' + price + '</strong></div>' +
-        '<a href="' + url + '" class="tr-overlay-btn">Reservar ahora →</a>' +
+        '<a href="' + url + '" class="tr-overlay-btn">Añadir →</a>' +
         '</div></div>' +
         '<div class="tr-card-body">' +
         '<h5 class="tr-card-title">' + name + '</h5>' +
@@ -531,7 +531,7 @@ function renderTrCard(array $tr, bool $highlighted = false): string
         '</div>' +
         '<div class="tr-card-footer">' +
         '<div class="tr-price-block"><span class="tr-price-label">' + ((tr.price_type === 'persona') ? 'por persona' : 'por trayecto') + '</span><strong class="tr-price">$' + price + '</strong></div>' +
-        '<a href="' + url + '" class="tr-reserve-btn"><i class="fas fa-calendar-plus me-1"></i>Reservar</a>' +
+        '<a href="' + url + '" class="tr-reserve-btn"><i class="fas fa-cart-plus me-1"></i>Añadir</a>' +
         '</div></div></div></div>';
     }
 

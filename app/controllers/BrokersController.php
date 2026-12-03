@@ -5,7 +5,12 @@ class BrokersController
     public function index()
     {
         $this->view('brokers/index', [
-            'title' => 'Brokers - Dominican Travel'
+            'title'           => 'Inversión Inmobiliaria y Bienes Raíces en República Dominicana | FunTrek RD',
+            'metaDescription' => 'Asesoría profesional para adquirir propiedades e invertir en bienes raíces en Punta Cana y República Dominicana siendo extranjero. Rentabilidad, seguridad jurídica y confianza.',
+            'canonicalUrl'    => APP_URL . '/brokers',
+            'ogTitle'         => 'Inversión Inmobiliaria y Bienes Raíces en República Dominicana | FunTrek RD',
+            'ogDescription'   => 'Asesoría profesional para adquirir propiedades e invertir en bienes raíces en Punta Cana y República Dominicana siendo extranjero.',
+            'ogImage'         => APP_URL . '/assets/images/logo-mini1.png',
         ]);
     }
 

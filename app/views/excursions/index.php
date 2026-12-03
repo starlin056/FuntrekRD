@@ -127,14 +127,14 @@ $maxPrice = number_format((float) ($priceRange['max_price'] ?? 1000), 0);
             <div class="exc-eyebrow" data-anim data-delay="0">
                 <span class="exc-pulse"></span>
                 <i class="fas fa-mountain-sun"></i>
-                <?= function_exists('__') ? __('nav_excursions') : 'Excursiones' ?>
+                Excursiones
             </div>
             <h1 class="exc-title" data-anim data-delay="120">
-                <?= function_exists('__') ? __('excursion_title') : 'Aventuras Únicas en República Dominicana' ?>
+                Aventuras únicas en República Dominicana
                 <span class="exc-title-bar"></span>
             </h1>
             <p class="exc-subtitle" data-anim data-delay="240">
-                <?= function_exists('__') ? __('excursion_subtitle') : 'Descubre paraísos naturales, cultura local y emociones únicas con nuestros guías expertos.' ?>
+                Descubre paraísos naturales, cultura local y emociones únicas con nuestros guías expertos.
             </p>
             <div class="exc-hero-chips" data-anim data-delay="320">
                 <div class="exc-hchip"><i class="fas fa-sun"></i><span>Clima tropical</span></div>
@@ -302,8 +302,8 @@ $maxPrice = number_format((float) ($priceRange['max_price'] ?? 1000), 0);
                                         <strong>$<?= number_format((float) $exc['price'], 0) ?></strong>
                                         <small><?= (trim(strtolower($exc['price_type'] ?? '')) === 'paquete' ? 'Precio Total' : 'por persona') ?></small>
                                     </div>
-                                    <a href="<?= $appUrl ?>/reserva/create/excursion/<?= (int) $exc['id'] ?>" class="exc-ho-btn">
-                                        <i class="fas fa-calendar-check me-1"></i>Reservar ahora
+                                    <a href="<?= $appUrl ?>/carrito/add/excursion/<?= (int) $exc['id'] ?>" class="exc-ho-btn">
+                                        <i class="fas fa-cart-plus me-1"></i>Añadir
                                     </a>
                                 </div>
                             </div>
@@ -367,10 +367,10 @@ $maxPrice = number_format((float) ($priceRange['max_price'] ?? 1000), 0);
                                         <strong class="exc-price"
                                             style="color:<?= $cc ?>">$<?= number_format((float) $exc['price'], 2) ?></strong>
                                     </div>
-                                    <a href="<?= $appUrl ?>/reserva/create/excursion/<?= (int) $exc['id'] ?>"
+                                    <a href="<?= $appUrl ?>/carrito/add/excursion/<?= (int) $exc['id'] ?>"
                                         class="exc-reserve-btn" style="background:<?= $cc ?>">
                                         <i
-                                            class="fas fa-calendar-plus me-1"></i><?= function_exists('__') ? __('reserve') : 'Reservar' ?>
+                                            class="fas fa-cart-plus me-1"></i>Añadir
                                     </a>
                                 </div>
                             </div>
@@ -586,7 +586,7 @@ $maxPrice = number_format((float) ($priceRange['max_price'] ?? 1000), 0);
 
                 <h4>5. Derechos del usuario</h4>
                 <p>Tienes derecho a: acceder, rectificar, eliminar o limitar el tratamiento de tus datos. Para ejercer
-                    estos derechos, contáctanos a <strong>funtrekrd@gmail.com</strong>.</p>
+                    estos derechos, contáctanos a <strong>funtrek@gmail.com</strong>.</p>
 
                 <h4>6. Conservación de datos</h4>
                 <p>Conservamos tu información mientras tu solicitud esté activa y hasta 12 meses después para fines de
@@ -601,7 +601,7 @@ $maxPrice = number_format((float) ($priceRange['max_price'] ?? 1000), 0);
                     esta página con fecha de actualización.</p>
 
                 <p class="exc-policy-footer"><strong>Última actualización:</strong> <?= date('d/m/Y') ?><br>
-                    <strong>Contacto:</strong> funtrekrd@gmail.com | +1 (829) 457-0890
+                    <strong>Contacto:</strong> funtrek@gmail.com | +1 (829) 457-0890
                 </p>
             </div>
         </div>

@@ -6,11 +6,14 @@
         <div class="mb-4">
             <i class="fas fa-times-circle text-danger" style="font-size: 5rem;"></i>
         </div>
-        <h1 class="display-4">Reserva Cancelada</h1>
-        <p class="lead">Su reserva ha sido cancelada. Puede intentarlo nuevamente cuando lo desee.</p>
+        <h1 class="display-4">Regresaste de PayPal</h1>
+        <p class="lead">
+            Contacta a nuestro equipo para consultar el pago o solicitar cambios en tu reserva
+            <strong><?= htmlspecialchars($booking['booking_reference'] ?? '', ENT_QUOTES, 'UTF-8') ?></strong>.
+        </p>
         
         <div class="mt-4">
-            <a href="<?= APP_URL ?>/reserva/create/<?= htmlspecialchars($_GET['type'] ?? 'package') ?>/<?= (int)($_GET['id'] ?? 1) ?>" class="btn btn-primary me-2">Reintentar</a>
+            <a href="<?= APP_URL ?>/contacto" class="btn btn-primary me-2">Contactar</a>
             <a href="<?= APP_URL ?>/" class="btn btn-outline-secondary">Volver al inicio</a>
         </div>
     </div>

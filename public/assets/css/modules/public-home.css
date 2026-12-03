@@ -66,53 +66,6 @@
         background: none;
     }
 
-    /* ===== MARQUEE ===== */
-    .social-marquee {
-        background: var(--grad-primary);
-        color: #fff;
-        padding: .5rem 0;
-        overflow: hidden;
-        position: relative;
-        z-index: 100;
-        font-size: .9rem;
-        font-weight: 500;
-        box-shadow: 0 2px 20px rgba(0, 45, 79, .2);
-    }
-
-    .marquee-track {
-        display: flex;
-        width: max-content;
-        animation: marqueeScroll 25s linear infinite;
-        will-change: transform;
-    }
-
-    .social-marquee:hover .marquee-track {
-        animation-play-state: paused;
-    }
-    
-    .marquee-group {
-        display: flex;
-        justify-content: space-around;
-        gap: 4rem;
-        padding-right: 4rem;
-    }
-
-    .marquee-item {
-        display: inline-flex;
-        align-items: center;
-        gap: .5rem;
-        padding: .25rem 0;
-    }
-
-    @keyframes marqueeScroll {
-        0% {
-            transform: translateX(0);
-        }
-        100% {
-            transform: translateX(-50%);
-        }
-    }
-
     /* ===== HERO ===== */
     .hero-section {
         position: relative;
@@ -125,8 +78,9 @@
     .hero-bg-parallax {
         position: absolute;
         inset: -12% 0;
-        background: linear-gradient(135deg, rgba(0, 28, 52, .85) 0%, rgba(0, 100, 160, .65) 55%, rgba(0, 165, 200, .45) 100%),
-            url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
         will-change: transform;
     }
 
@@ -170,6 +124,22 @@
         opacity: 0;
         transform: translateY(32px);
         will-change: opacity, transform;
+    }
+
+    .hero-cta-visible,
+    .hero-cta-visible * {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
+
+    .hero-cta-visible {
+        position: relative;
+        z-index: 12;
+    }
+
+    .hero-split-text {
+        padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
     }
 
     [data-anim].anim-in {
@@ -302,8 +272,10 @@
 
     .btn-primary-hero {
         background: var(--c-sand);
-        color: var(--c-deep);
-        box-shadow: 0 8px 32px rgba(249, 199, 79, .4);
+        color: #002D4F;
+        border: 2px solid rgba(255, 255, 255, .85);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, .25), 0 0 0 1px rgba(249, 199, 79, .5);
+        font-weight: 700;
     }
 
     .btn-primary-hero:hover {
@@ -333,10 +305,12 @@
     }
 
     .btn-ghost-hero {
-        background: rgba(255, 255, 255, .12);
+        background: rgba(0, 45, 79, .55);
         backdrop-filter: blur(10px);
-        border: 1.5px solid rgba(255, 255, 255, .35);
+        border: 2px solid rgba(255, 255, 255, .9);
         color: #fff;
+        font-weight: 700;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
     }
 
     .btn-ghost-hero:hover {
@@ -456,12 +430,16 @@
         position: relative;
         width: 100%;
         height: 100%;
+        aspect-ratio: 1 / 1;
+        min-height: 280px;
     }
 
     .hero-photo {
         width: 100%;
         height: 100%;
+        min-height: 280px;
         object-fit: cover;
+        object-position: center;
         transition: opacity .5s ease;
     }
 
@@ -658,6 +636,66 @@
         }
     }
 
+    /* ===== DESTINOS ===== */
+    .destinations-section {
+        padding: clamp(3rem, 6vw, 5rem) 0;
+        background: #fff;
+    }
+
+    .destinations-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .destination-card {
+        border-radius: var(--r-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        background: #fff;
+        transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+    }
+
+    .destination-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .destination-card-image {
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+    }
+
+    .destination-card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .destination-card-body {
+        padding: 1rem 1.15rem 1.25rem;
+    }
+
+    .destination-card-title {
+        font-family: var(--fh);
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--c-deep);
+        margin-bottom: .35rem;
+    }
+
+    .destination-card-meta {
+        font-size: .88rem;
+        color: var(--c-muted);
+        margin: 0;
+    }
+
+    .destinations-empty {
+        color: var(--c-muted);
+        padding: 2rem 0;
+    }
+
     /* ===== CATEGORIES ===== */
     .categories-strip {
         background: var(--c-foam);
@@ -713,6 +751,78 @@
     }
 
     /* ===== PACKAGES MODERN - SERA CAROUSEL ===== */
+    .featured-tours-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0 1rem;
+    }
+
+    .featured-tour-card {
+        background: #fff;
+        border-radius: var(--r-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .featured-tour-image {
+        display: block;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+    }
+
+    .featured-tour-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .featured-tour-body {
+        padding: 1rem 1.15rem 1.25rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: .75rem;
+    }
+
+    .featured-tour-body h3 {
+        font-family: var(--fh);
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--c-deep);
+        margin: 0;
+    }
+
+    .featured-tour-actions {
+        display: flex;
+        gap: .5rem;
+        flex-wrap: wrap;
+        margin-top: auto;
+    }
+
+    .featured-tour-link,
+    .featured-tour-cart {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        padding: .5rem .9rem;
+        border-radius: var(--r-full);
+        font-size: .85rem;
+        font-weight: 600;
+    }
+
+    .featured-tour-link {
+        background: var(--c-foam);
+        color: var(--c-ocean);
+    }
+
+    .featured-tour-cart {
+        background: var(--c-sand);
+        color: var(--c-deep);
+    }
+
     .packages-modern {
         padding: clamp(4rem, 8vw, 7rem) 0;
         background: linear-gradient(180deg, #fff 0%, var(--c-foam) 100%);
@@ -775,7 +885,13 @@
     }
 
     .sera-carousel-item[aria-current="true"] {
-        flex: 0 0 48%;
+        flex: 1 1 48%;
+        min-width: 220px;
+    }
+
+    .sera-carousel-item:only-child,
+    .sera-carousel-item:only-child[aria-current="true"] {
+        flex: 1 1 100%;
     }
 
     @media (max-width: 768px) {
@@ -823,17 +939,16 @@
 
     .sera-card-image img {
         position: absolute;
-        left: 50%;
-        top: 50%;
-        width: auto;
+        inset: 0;
+        width: 100%;
         height: 100%;
-        transform: translate(-50%, -50%);
         object-fit: cover;
-        transition: all 500ms var(--ease);
+        object-position: center;
+        transition: transform 500ms var(--ease), filter 500ms var(--ease);
     }
 
     .sera-carousel-item[aria-current="true"] .sera-card-image img {
-        transform: translate(-50%, -50%) scale(1.05);
+        transform: scale(1.04);
         filter: grayscale(0);
     }
 
@@ -904,6 +1019,25 @@
 
     .sera-card-link:hover {
         gap: .75rem;
+    }
+
+    .sera-card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .75rem;
+        align-items: center;
+    }
+
+    .sera-card-add {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        background: var(--c-sand);
+        color: var(--c-deep);
+        font-weight: 700;
+        font-size: .85rem;
+        padding: .45rem .9rem;
+        border-radius: var(--r-full);
     }
 
     .sera-card-placeholder {
@@ -1205,7 +1339,7 @@
         position: fixed;
         right: clamp(1rem, 5vw, 2.5rem);
         bottom: clamp(1rem, 5vw, 2.5rem);
-        z-index: 9000;
+        z-index: 1030;
         pointer-events: none;
     }
 

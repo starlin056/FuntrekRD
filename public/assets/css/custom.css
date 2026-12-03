@@ -125,12 +125,15 @@ body {
    NAVBAR MODERNA (CARIBE PREMIUM)
 ====================================================== */
 .navbar-modern {
-  background: var(--header-bg);
-  backdrop-filter: blur(15px);
+  background: rgba(191, 215, 226, 0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0, 48, 73, 0.16);
+  box-shadow: 0 8px 24px rgba(0, 48, 73, 0.14);
   transition:
     background 0.4s ease,
     box-shadow 0.4s ease;
-  padding: 20px 0;
+  padding: 12px 0;
+  min-height: var(--navbar-height);
 
   position: fixed;
   top: 0;
@@ -139,16 +142,76 @@ body {
 }
 
 .navbar-modern.scrolled {
-  background: var(--header-bg-solid);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  background: #bfd7e2;
+  box-shadow: 0 10px 26px rgba(0, 48, 73, 0.2);
 }
 
 /* LINKS NAVBAR */
-.nav-link-modern {
-  color: var(--header-text);
-  font-weight: 500;
-  position: relative;
-  transition: color 0.3s ease;
+.navbar-modern .nav-link-group {
+  gap: 0.125rem;
+  padding: 0.3rem;
+  background: #102f43;
+  border: 1px solid #3f647a;
+  border-radius: 999px;
+}
+
+.navbar-modern .navbar-nav .nav-link-modern {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  color: #eaf6fc;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.55rem clamp(0.65rem, 1.05vw, 1rem);
+  border-radius: 999px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.navbar-modern .navbar-nav .nav-link-modern:is(:hover, :focus-visible, .show) {
+  color: #fff;
+  background-color: #254b61;
+}
+
+.navbar-modern .nav-link-modern[aria-current]::before {
+  content: '';
+  flex: 0 0 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--warning-color);
+}
+
+.navbar-modern .nav-link-modern:focus-visible {
+  outline: 2px solid var(--warning-color);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.navbar-modern .nav-account-name {
+  min-width: 0;
+  max-width: 9rem;
+  overflow: hidden !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navbar-modern .nav-language {
+  margin-inline-start: 0.75rem;
+}
+
+.navbar-modern .navbar-toggler {
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--dark-color);
+  background: #edf6fa;
+  border: 1px solid #4f7488;
+  border-radius: 999px;
+}
+
+.navbar-modern :is(.navbar-toggler, .btn-cta):focus-visible {
+  outline: 2px solid var(--dark-color);
+  outline-offset: 2px;
+  box-shadow: none;
 }
 
 .navbar-modern .dropdown-menu {
@@ -162,25 +225,48 @@ body {
   margin-top: -5px; /* ajuste fino vertical */
 }
 
-.nav-link-modern:hover,
-.nav-link-modern.active {
-  color: var(--warning-color);
+@media (max-width: 1199.98px) {
+  .navbar-modern .nav-link-group {
+    margin-top: 0.5rem;
+    border-radius: 18px;
+  }
+
+  .navbar-modern .navbar-nav .nav-link-modern {
+    border-radius: 12px;
+  }
+
+  .navbar-modern .nav-account-name {
+    max-width: none;
+  }
+
+  .navbar-modern .nav-language {
+    margin: 0.65rem 0.25rem 0.25rem;
+  }
+
+  .navbar-modern .navbar-collapse.collapsing {
+    overflow: hidden !important;
+  }
+
+  .navbar-modern .navbar-collapse.show {
+    max-height: calc(100vh - var(--navbar-height));
+    max-height: calc(100dvh - var(--navbar-height));
+    overflow-y: auto !important;
+  }
 }
 
-.nav-link-modern::after {
-  content: '';
-  position: absolute;
-  bottom: -6px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--warning-color);
-  transition: width 0.3s ease;
-}
-
-.nav-link-modern:hover::after,
-.nav-link-modern.active::after {
-  width: 100%;
+.nav-cart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 .35rem;
+  font-size: .7rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #003049;
+  background: #ffd166;
+  border-radius: 999px;
 }
 
 /* BOTÓN CTA NAVBAR */
@@ -199,6 +285,10 @@ body {
 .btn-cta:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 30px rgba(255, 209, 102, 0.6);
+}
+
+.navbar-modern .btn-cta:is(:hover, :focus-visible, .show) {
+  color: var(--dark-color);
 }
 
 /* ======================================================
@@ -424,4 +514,36 @@ body {
       inset 3px 3px 7px var(--shadow-dark),
       inset -3px -3px 7px var(--shadow-light) !important;
   }
+}
+
+/* ======================================================
+   TRIPADVISOR LARGE FOOTER BADGE
+   ====================================================== */
+.tripadvisor-footer-large {
+  display: inline-block;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-decoration: none !important;
+}
+
+.tripadvisor-footer-large:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  border-color: #34e0a1;
+}
+
+.tripadvisor-large-icon {
+  width: 70px;
+  height: auto;
+  filter: brightness(0) invert(1);
+  transition: all 0.5s ease;
+}
+
+.tripadvisor-footer-large:hover .tripadvisor-large-icon {
+  filter: none;
 }

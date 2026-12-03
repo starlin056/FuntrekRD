@@ -24,13 +24,16 @@ if (!defined('APP_NAME')) {
     }
 
     define('MAIL_URL', 'https://tu-dominio.com');
-    define('ADMIN_EMAIL', 'tu-email@gmail.com');
+    define('ADMIN_EMAIL', 'funtrek@gmail.com');
+    define('SMTP_USERNAME', getenv('SMTP_USERNAME') ?: '');
+    define('SMTP_PASSWORD', getenv('SMTP_PASSWORD') ?: '');
     define('DEBUG', APP_DEBUG);
 
     define('PROTECTED_ROUTES', [
         'AdminController'   => ['admin'],
         'UserController'    => ['admin'],
-        'BookingController' => ['admin', 'client'],
+        'BookingController' => ['admin', 'client', 'guest'],
+        'CartController'    => ['admin', 'client', 'guest'],
         'ProfileController' => ['admin', 'client'],
         'SettingsController' => ['admin'],
         'PackageController' => ['admin', 'client'],

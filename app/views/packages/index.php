@@ -109,14 +109,14 @@ $hasFilters = false;
             <div class="pkg-eyebrow" data-anim data-delay="0">
                 <span class="pkg-pulse"></span>
                 <i class="fas fa-suitcase-rolling"></i>
-                <?= function_exists('__') ? __('nav_packages') : 'Paquetes Turísticos' ?>
+                Tours
             </div>
             <h1 class="pkg-title" data-anim data-delay="120">
-                <?= function_exists('__') ? __('packages_title') : 'Descubre los Mejores Paquetes' ?>
+                Descubre los mejores tours
                 <span class="pkg-title-bar"></span>
             </h1>
             <p class="pkg-subtitle" data-anim data-delay="240">
-                <?= function_exists('__') ? __('packages_subtitle') : 'Todo incluido, hoteles de lujo y experiencias inolvidables.' ?>
+                Todo incluido, hoteles de lujo y experiencias inolvidables en República Dominicana.
             </p>
             <div class="pkg-hero-chips" data-anim data-delay="320">
                 <div class="pkg-hchip"><i class="fas fa-hotel"></i><span>Hoteles 5 estrellas</span></div>
@@ -220,9 +220,9 @@ $hasFilters = false;
             <div class="pkg-empty" data-reveal>
                 <div class="pkg-empty-icon">🧳</div>
                 <h3>Próximamente nuevos paquetes</h3>
-                <p><?= __('packages_empty') ?></p>
+                <p>No hay tours disponibles en este momento.</p>
                 <a href="<?= APP_URL ?>/" class="pkg-empty-btn"><i
-                        class="fas fa-arrow-left me-2"></i><?= __('back_home') ?></a>
+                        class="fas fa-arrow-left me-2"></i>Volver al inicio</a>
             </div>
         <?php else: ?>
             <div class="pkg-sec-head" data-reveal>
@@ -248,7 +248,7 @@ $hasFilters = false;
                     ?>
                     <div class="col-lg-4 col-md-6 pkg-card-col" data-reveal data-reveal-delay="<?= ($i % 3) * 80 ?>"
                         data-cat="<?= htmlspecialchars($pkgCat) ?>">
-                        <article class="pkg-card">
+                        <article class="pkg-card" id="pkg-<?= (int)$pkg['id'] ?>">
 
                             <!-- IMAGEN CON CARRUSEL -->
                             <div class="pkg-img-wrap">
@@ -319,9 +319,14 @@ $hasFilters = false;
                                         <?php endif; ?>
                                         <small><?= (trim(strtolower($pkg['price_type'] ?? '')) === 'paquete' ? 'Precio Total' : 'por persona') ?></small>
                                     </div>
-                                    <a href="<?= $appUrl ?>/reserva/create/package/<?= (int) $pkg['id'] ?>" class="pkg-ho-btn">
-                                        <i class="fas fa-calendar-check me-1"></i>Reservar ahora
-                                    </a>
+                                    <div class="d-flex gap-2">
+                                        <a href="<?= $appUrl ?>/paquetes/<?= htmlspecialchars(!empty($pkg['slug']) ? $pkg['slug'] : $pkg['id']) ?>" class="pkg-ho-btn" style="background:rgba(255,255,255,0.25); backdrop-filter:blur(4px);">
+                                            <i class="fas fa-eye me-1"></i>Detalles
+                                        </a>
+                                        <a href="<?= $appUrl ?>/carrito/add/package/<?= (int) $pkg['id'] ?>" class="pkg-ho-btn">
+                                            <i class="fas fa-cart-plus me-1"></i>Añadir
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
 
@@ -343,7 +348,11 @@ $hasFilters = false;
                                                 class="fas fa-map-marker-alt"></i><?= htmlspecialchars($pkg['location']) ?></span>
                                     <?php endif; ?>
                                 </div>
-                                <h3 class="pkg-card-title"><?= htmlspecialchars($pkg['name']) ?></h3>
+                                <h3 class="pkg-card-title">
+                                    <a href="<?= $appUrl ?>/paquetes/<?= htmlspecialchars(!empty($pkg['slug']) ? $pkg['slug'] : $pkg['id']) ?>" class="text-decoration-none text-dark">
+                                        <?= htmlspecialchars($pkg['name']) ?>
+                                    </a>
+                                </h3>
 
                                 <!-- Descripción con toggle -->
                                 <div class="pkg-desc-wrap">
@@ -404,11 +413,17 @@ $hasFilters = false;
                                                 style="color:<?= $cc ?>">$<?= number_format((float) $pkg['price'], 2) ?></strong>
                                         <?php endif; ?>
                                     </div>
-                                    <a href="<?= $appUrl ?>/reserva/create/package/<?= (int) $pkg['id'] ?>"
-                                        class="pkg-reserve-btn" style="background:<?= $cc ?>">
-                                        <i
-                                            class="fas fa-calendar-plus me-1"></i><?= function_exists('__') ? __('reserve') : 'Reservar' ?>
-                                    </a>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <a href="<?= $appUrl ?>/paquetes/<?= htmlspecialchars(!empty($pkg['slug']) ? $pkg['slug'] : $pkg['id']) ?>"
+                                            class="btn btn-sm btn-outline-secondary rounded-pill px-3" style="font-size:0.82rem;">
+                                            Detalles
+                                        </a>
+                                        <a href="<?= $appUrl ?>/carrito/add/package/<?= (int) $pkg['id'] ?>"
+                                            class="pkg-reserve-btn" style="background:<?= $cc ?>">
+                                            <i
+                                                class="fas fa-cart-plus me-1"></i>Añadir
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
                         </article>

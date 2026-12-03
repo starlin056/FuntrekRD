@@ -11,10 +11,13 @@ require_once APP_ROOT . '/app/core/PHPMailer/src/SMTP.php';
 class Email
 {
     private $mail;
-    private $adminEmail = 'starlin056@gmail.com'; // Correo del admin
+    private $adminEmail;
 
     public function __construct()
     {
+        $this->adminEmail = defined('ADMIN_EMAIL') && ADMIN_EMAIL ? ADMIN_EMAIL : 'funtrek@gmail.com';
+        $smtpUsername = defined('SMTP_USERNAME') ? SMTP_USERNAME : (getenv('SMTP_USERNAME') ?: '');
+        $smtpPassword = defined('SMTP_PASSWORD') ? SMTP_PASSWORD : (getenv('SMTP_PASSWORD') ?: '');
         $this->mail = new PHPMailer(true);
 
         // Codificación correcta para acentos y emojis
@@ -25,16 +28,26 @@ class Email
         $this->mail->isSMTP();
         $this->mail->Host       = 'smtp.gmail.com';
         $this->mail->SMTPAuth   = true;
-        $this->mail->Username   = 'funtrekrd@gmail.com'; // tu cuenta Gmail
-        $this->mail->Password   = 'dxruxghdkarrpyra';    // contraseña de aplicación
+        $this->mail->Username   = $smtpUsername;
+        $this->mail->Password   = $smtpPassword;
         $this->mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $this->mail->Port       = 587;
 
         // Remitente debe coincidir con la cuenta SMTP
-        $this->mail->setFrom('funtrekrd@gmail.com', 'FUNTREK RD');
+        $this->mail->setFrom($smtpUsername ?: $this->adminEmail, 'FUNTREK RD');
 
         $this->mail->isHTML(true);
         $this->mail->SMTPDebug = 0; // pon 2 para depurar
+    }
+
+    private function sendConfiguredMail(): bool
+    {
+        if ($this->mail->Username === '' || $this->mail->Password === '') {
+            error_log('Correo deshabilitado: define SMTP_USERNAME y SMTP_PASSWORD en la configuración privada.');
+            return false;
+        }
+
+        return $this->mail->send();
     }
 
 
@@ -119,7 +132,7 @@ class Email
             $this->mail->Body    = $message;
             $this->mail->AltBody = strip_tags($message);
 
-            return $this->mail->send();
+            return $this->sendConfiguredMail();
         } catch (Exception $e) {
             error_log('Email raw error [' . $to . ']: ' . $e->getMessage());
             return false;
@@ -138,7 +151,7 @@ class Email
             $this->mail->Subject = $subject;
             $this->mail->Body    = $body;
             $this->mail->AltBody = strip_tags(str_replace(['<br>', '<br/>', '</p>'], "\n", $body));
-            return $this->mail->send();
+            return $this->sendConfiguredMail();
         } catch (Exception $e) {
             error_log('Email error [' . $to . ']: ' . $e->getMessage());
             return false;
@@ -661,7 +674,9 @@ class Email
                 );
             }
 
-            $result = $this->mail->send();
+            if (!$this->sendConfiguredMail()) {
+                return false;
+            }
 
             // Notificar al admin también
             $this->mail->clearAddresses();
@@ -670,9 +685,9 @@ class Email
             $this->mail->Subject = '✅ Cotización enviada — Solicitud #' . $requestId;
             $this->mail->Body    = '<p>Se ha enviado la cotización de <strong>$' . $formattedPrice . ' USD</strong> al cliente <strong>' . $clientName . '</strong> (' . htmlspecialchars($to) . ') para la solicitud #' . $requestId . '.</p>';
             $this->mail->AltBody = 'Cotización de $' . $formattedPrice . ' USD enviada a ' . $to . ' para solicitud #' . $requestId;
-            $this->mail->send();
+            $this->sendConfiguredMail();
 
-            return $result;
+            return true;
         } catch (\Exception $e) {
             error_log('[Email] sendQuoteToClient error: ' . $e->getMessage());
             return false;

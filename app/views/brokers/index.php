@@ -13,14 +13,14 @@
             <div class="brokers-eyebrow">
                 <span class="brokers-pulse"></span>
                 <i class="fas fa-handshake"></i>
-                <?= Translator::getInstance()->get('brokers') ?? 'Brokers / Partners' ?>
+                Brokers / Partners
             </div>
             <h1 class="brokers-title">
-                <?= Translator::getInstance()->get('brokers_title') ?? 'Inversiones y Propiedades en República Dominicana' ?>
+                Inversiones y propiedades en República Dominicana
                 <span class="brokers-title-bar"></span>
             </h1>
             <p class="brokers-subtitle">
-                <?= Translator::getInstance()->get('brokers_subtitle') ?? 'Descubre cómo invertir en bienes raíces con el respaldo de FunTrek RD' ?>
+                Descubre cómo invertir en bienes raíces con el respaldo de FunTrek RD
             </p>
         </div>
     </div>
@@ -49,7 +49,7 @@
                     <div class="brokers-card-icon">
                         <i class="fas fa-home"></i>
                     </div>
-                    <h3 class="brokers-card-title"><?= Translator::getInstance()->get('buy_property_guide') ?? 'Cómo comprar una casa en República Dominicana siendo extranjero' ?></h3>
+                    <h2 class="brokers-card-title">Guía para adquirir propiedad en RD (extranjeros)</h2>
                     <div class="brokers-card-body">
                         <p class="brokers-text">
                             A diferencia de otros países, en <strong>República Dominicana los extranjeros pueden comprar propiedades con los mismos derechos que los ciudadanos locales</strong>. No se requiere residencia ni ciudadanía para adquirir bienes inmuebles. A continuación, te explicamos los pasos generales:
@@ -108,7 +108,7 @@
                     <div class="brokers-card-icon">
                         <i class="fas fa-address-card"></i>
                     </div>
-                    <h3 class="brokers-card-title"><?= Translator::getInstance()->get('contact_info') ?? 'Contact Information' ?></h3>
+                    <h2 class="brokers-card-title">Información de contacto</h2>
                     <div class="brokers-card-body">
                         <div class="brokers-info-item">
                             <div class="brokers-info-icon"><i class="fas fa-user-tie"></i></div>
@@ -120,20 +120,20 @@
                         <div class="brokers-info-item">
                             <div class="brokers-info-icon"><i class="fas fa-map-marker-alt"></i></div>
                             <div class="brokers-info-content">
-                                <strong>Location:</strong><br>
-                                Punta Cana, Dominican Republic
+                                <strong>Ubicación:</strong><br>
+                                Punta Cana, República Dominicana
                             </div>
                         </div>
                         <div class="brokers-info-item">
                             <div class="brokers-info-icon"><i class="fas fa-phone-alt"></i></div>
                             <div class="brokers-info-content">
-                                <strong>Phone / WhatsApp:</strong><br>
-                                <a href="tel:18494570890" class="brokers-link"> (829) 398-8953 / (849) 457-0890</a>
+                                <strong>Teléfono / WhatsApp:</strong><br>
+                                <a href="tel:18494570890" class="brokers-link"> (849) 457-0890</a>
                             </div>
                         </div>
 
                         <div class="brokers-buttons mt-4">
-                            <a href="https://wa.me/18293988953?text=Hola%20FunTrek%20RD,%20quiero%20información%20sobre%20compra%20de%20propiedades"
+                            <a href="https://wa.me/18494570890?text=Hola%20FunTrek%20RD,%20quiero%20información%20sobre%20compra%20de%20propiedades"
                                 target="_blank"
                                 class="brokers-btn-wa">
                                 <i class="fab fa-whatsapp me-2"></i> Consultar por WhatsApp
@@ -143,7 +143,7 @@
                         <hr class="brokers-divider">
 
                         <div class="brokers-social">
-                            <h6 class="brokers-social-title">Follow Us</h6>
+                            <h3 class="brokers-social-title">Síguenos en Redes</h3>
 
                             <a href="https://instagram.com/FunTrekRD" target="_blank" class="brokers-social-link">
                                 <i class="fab fa-instagram me-2"></i> @FunTrekRD

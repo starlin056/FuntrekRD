@@ -45,13 +45,24 @@ class Package extends Model
 
     public function getFeatured($limit = 6)
     {
-        $stmt = $this->db->prepare("
-        SELECT * FROM {$this->table}
-        WHERE active = 1 AND featured = 1
-        ORDER BY created_at DESC 
-        LIMIT ?
-    ");
-        $stmt->execute([$limit]);
+        $limit = max(1, min(12, (int) $limit));
+        $stmt = $this->db->query("
+            SELECT * FROM {$this->table}
+            WHERE active = 1 AND featured = 1
+            ORDER BY created_at DESC
+            LIMIT {$limit}
+        ");
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        if ($rows) {
+            return $rows;
+        }
+
+        $stmt = $this->db->query("
+            SELECT * FROM {$this->table}
+            WHERE active = 1
+            ORDER BY featured DESC, created_at DESC
+            LIMIT {$limit}
+        ");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
@@ -123,6 +134,25 @@ class Package extends Model
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
+    public function findBySlug($slug)
+    {
+        $stmt = $this->db->prepare("SELECT * FROM {$this->table} WHERE slug = ? AND active = 1 LIMIT 1");
+        $stmt->execute([$slug]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function findBySlugOrId($identifier)
+    {
+        if (is_numeric($identifier)) {
+            $pkg = $this->findById((int)$identifier);
+            if ($pkg && !empty($pkg['active'])) {
+                return $pkg;
+            }
+        }
+
+        return $this->findBySlug($identifier);
+    }
+
     public function getPriceRange()
     {
         $stmt = $this->db->prepare("SELECT MIN(price) as min_price, MAX(price) as max_price FROM {$this->table} WHERE active = 1");
@@ -152,6 +182,8 @@ class Package extends Model
             SELECT location, COUNT(*) AS count, MIN(image) AS image
             FROM {$this->table}
             WHERE active = 1
+              AND location IS NOT NULL
+              AND TRIM(location) != ''
             GROUP BY location
             ORDER BY location ASC
         ");

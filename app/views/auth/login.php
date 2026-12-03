@@ -1,6 +1,6 @@
 <?php
 // app/views/auth/login.php
-$title = __('auth.login.title') ?? 'Iniciar Sesión';
+$title = 'Iniciar sesión';
 $customCss = ['modules/auth.css'];
 require_once APP_ROOT . '/app/views/layouts/header.php';
 include APP_ROOT . '/app/views/layouts/navigation.php';
@@ -25,14 +25,14 @@ include APP_ROOT . '/app/views/layouts/navigation.php';
                 <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
 
                 <div class="auth-form-group">
-                    <label class="auth-label" for="email"><?= __('auth.email') ?></label>
+                    <label class="auth-label" for="email">Correo electrónico</label>
                     <input type="email" id="email" class="auth-input" name="email" placeholder="ejemplo@correo.com"
                         required autofocus>
                 </div>
 
                 <div class="auth-form-group">
                     <div class="d-flex justify-content-between align-items-center mb-2">
-                        <label class="auth-label mb-0" for="password"><?= __('auth.password') ?></label>
+                        <label class="auth-label mb-0" for="password">Contraseña</label>
                         <a href="<?= APP_URL ?>/auth/forgotPassword" class="auth-link small"
                             style="font-size: 0.75rem;">
                             ¿Olvidaste tu contraseña?
@@ -44,15 +44,15 @@ include APP_ROOT . '/app/views/layouts/navigation.php';
 
                 <button type="submit" class="auth-btn">
                     <i class="fas fa-sign-in-alt"></i>
-                    <?= __('auth.login.button') ?>
+                    Iniciar sesión
                 </button>
             </form>
 
             <div class="auth-footer">
                 <p>
-                    <?= __('auth.login.no_account') ?>
+                    ¿No tienes cuenta?
                     <a href="<?= APP_URL ?>/auth/register" class="auth-link">
-                        <?= __('auth.login.register_here') ?>
+                        Regístrate aquí
                     </a>
                 </p>
             </div>

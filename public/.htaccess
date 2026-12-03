@@ -1,6 +1,9 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
     
+    # Redirigir /Brokers a /brokers (301) para evitar contenido duplicado
+    RewriteRule ^Brokers(/.*)?$ brokers$1 [R=301,L]
+
     # Allow any files or directories that exist to be displayed directly
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d

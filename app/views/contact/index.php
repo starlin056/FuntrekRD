@@ -14,14 +14,14 @@
             <div class="contact-eyebrow">
                 <span class="contact-pulse"></span>
                 <i class="fas fa-envelope"></i>
-                <?= Translator::getInstance()->get('contact') ?? 'Contacto' ?>
+                Contacto
             </div>
             <h1 class="contact-title">
-                <?= Translator::getInstance()->get('contact_title') ?? 'Contact FunTrek RD' ?>
+                Contacto FunTrek RD
                 <span class="contact-title-bar"></span>
             </h1>
             <p class="contact-subtitle">
-                <?= Translator::getInstance()->get('contact_subtitle') ?? 'Private Transfers & Tours in Punta Cana, Dominican Republic' ?>
+                Traslados privados, tours y excursiones en Punta Cana y toda República Dominicana
             </p>
         </div>
     </div>
@@ -50,25 +50,21 @@
                     <div class="contact-card-icon">
                         <i class="fas fa-flag-checkered"></i>
                     </div>
-                    <h3 class="contact-card-title"><?= Translator::getInstance()->get('who_we_are') ?? 'Who We Are' ?></h3>
+                    <h2 class="contact-card-title">Quiénes somos</h2>
                     <div class="contact-card-body">
                         <p class="contact-text">
-                            <strong>FunTrek RD</strong> is a professional transportation and excursion company
-                            based in <strong>Punta Cana, Dominican Republic</strong>, specializing in
-                            <strong>private airport transfers</strong>, hotel transportation, and island tours.
+                            <strong>FunTrek RD</strong> es una empresa profesional de transporte turístico y excursiones con sede en <strong>Punta Cana, República Dominicana</strong>, especializada en <strong>traslados privados desde aeropuertos</strong>, transporte entre hoteles y tours inolvidables por toda la isla.
                         </p>
                         <p class="contact-text">
-                            Our priority is <strong>safety, punctuality, comfort, and personalized service</strong>.
-                            Whether you need a reliable airport transfer or want to explore the island,
-                            <strong>FunTrek RD is your best choice</strong>.
+                            Nuestra prioridad es la <strong>seguridad, puntualidad, comodidad y un servicio personalizado de primer nivel</strong>. Ya sea que necesites un traslado confiable desde el aeropuerto o quieras explorar lo mejor de República Dominicana, <strong>FunTrek RD es tu mejor elección</strong>.
                         </p>
                         <ul class="contact-list">
-                            <li><i class="fas fa-check-circle"></i> 🚐 <strong>Private Airport Transfers</strong></li>
-                            <li><i class="fas fa-check-circle"></i> 🌴 <strong>Tours & Island Experiences</strong></li>
-                            <li><i class="fas fa-check-circle"></i> ⭐ <strong>Safe, Reliable & Friendly Service</strong></li>
+                            <li><i class="fas fa-check-circle"></i> 🚐 <strong>Traslados Privados desde Aeropuertos</strong></li>
+                            <li><i class="fas fa-check-circle"></i> 🌴 <strong>Tours y Experiencias en la Isla</strong></li>
+                            <li><i class="fas fa-check-circle"></i> ⭐ <strong>Servicio Seguro, Confiable y Amigable</strong></li>
                         </ul>
                         <p class="contact-quote">
-                            <i class="fas fa-quote-left me-2"></i>Explore the island. Feel the joy.<i class="fas fa-quote-right ms-2"></i>
+                            <i class="fas fa-quote-left me-2"></i>Explora la isla. Vive la emoción.<i class="fas fa-quote-right ms-2"></i>
                         </p>
                     </div>
                 </div>
@@ -80,7 +76,7 @@
                     <div class="contact-card-icon">
                         <i class="fas fa-address-card"></i>
                     </div>
-                    <h3 class="contact-card-title"><?= Translator::getInstance()->get('contact_info') ?? 'Contact Information' ?></h3>
+                    <h2 class="contact-card-title">Información de contacto</h2>
                     <div class="contact-card-body">
                         <div class="contact-info-item">
                             <div class="contact-info-icon"><i class="fas fa-user-tie"></i></div>
@@ -92,30 +88,37 @@
                         <div class="contact-info-item">
                             <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
                             <div class="contact-info-content">
-                                <strong>Location:</strong><br>
-                                Punta Cana, Dominican Republic
+                                <strong>Ubicación:</strong><br>
+                                Punta Cana, República Dominicana
                             </div>
                         </div>
                         <div class="contact-info-item">
                             <div class="contact-info-icon"><i class="fas fa-phone-alt"></i></div>
                             <div class="contact-info-content">
-                                <strong>Phone / WhatsApp:</strong><br>
-                                <a href="tel:18494570890" class="contact-link"> (829) 398-8953 / (849) 457-0890</a>
+                                <strong>Teléfono / WhatsApp:</strong><br>
+                                <a href="tel:18494570890" class="contact-link">(849) 457-0890</a>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-info-content">
+                                <strong>Correo:</strong><br>
+                                <a href="mailto:funtrek@gmail.com" class="contact-link">funtrek@gmail.com</a>
                             </div>
                         </div>
 
                         <div class="contact-buttons mt-4">
-                            <a href="https://wa.me/18293988953?text=Hello%20FunTrek%20RD,%20I%20would%20like%20more%20information"
+                            <a href="https://wa.me/18494570890?text=Hola%20FunTrek%20RD,%20deseo%20más%20información"
                                 target="_blank"
                                 class="contact-btn-wa">
-                                <i class="fab fa-whatsapp me-2"></i> Chat on WhatsApp
+                                <i class="fab fa-whatsapp me-2"></i> Chatear por WhatsApp
                             </a>
                         </div>
 
                         <hr class="contact-divider">
 
                         <div class="contact-social">
-                            <h6 class="contact-social-title">Follow Us</h6>
+                            <h3 class="contact-social-title">Síguenos en Redes</h3>
 
                             <a href="https://instagram.com/FunTrekRD" target="_blank" class="contact-social-link">
                                 <i class="fab fa-instagram me-2"></i> @FunTrekRD
@@ -140,7 +143,7 @@
         <div class="contact-map-card">
             <div class="contact-map-header">
                 <i class="fas fa-map-marked-alt"></i>
-                <span><?= Translator::getInstance()->get('our_location') ?? 'Our Location' ?></span>
+                <span>Nuestra ubicación</span>
             </div>
             <div class="contact-map-body">
                 <iframe

@@ -3,13 +3,9 @@
 require_once APP_ROOT . '/app/views/layouts/header.php';
 require_once APP_ROOT . '/app/views/layouts/navigation.php';
 
-/*
- * FUENTE DE VERDAD: $booking['payment_method'] (guardado en BD al crear la reserva)
- * $payment_method viene del controller como respaldo
- * NO leer el método del query string — se puede manipular
- */
-$methodFromDb = $booking['payment_method'] ?? 'paypal';
-$isCash = ($methodFromDb === 'cash');
+$isCash = ($booking['payment_method'] ?? 'paypal') === 'cash';
+$paymentStatus = $booking['payment_status'] ?? 'pending';
+$isPaid = $paymentStatus === 'paid';
 
 $ref = htmlspecialchars($booking['booking_reference'] ?? '—');
 $custName = htmlspecialchars($booking['customer_name'] ?? '');
@@ -30,10 +26,6 @@ elseif (!empty($booking['excursion_name']))
     $serviceName = $booking['excursion_name'];
 elseif (!empty($booking['transfer_name']))
     $serviceName = $booking['transfer_name'];
-
-// Estado de la reserva siempre pending al crear (el admin confirma)
-$bookingStatus = $booking['status'] ?? 'pending';
-$paymentStatus = $booking['payment_status'] ?? 'pending';
 
 $paxStr = $adults . ' adulto' . ($adults > 1 ? 's' : '');
 if ($children > 0)
@@ -358,19 +350,18 @@ if ($children > 0)
 
             <!-- Icono -->
             <div class="sc-icon <?= $isCash ? 'sc-icon-cash' : 'sc-icon-paypal' ?>">
-                <i class="fas <?= $isCash ? 'fa-money-bill-wave' : 'fa-circle-check' ?>"></i>
+                <i class="<?= $isCash ? 'fas fa-money-bill-wave' : 'fab fa-paypal' ?>" aria-hidden="true"></i>
             </div>
 
             <h1 class="sc-title">
-                <?= $isCash ? '¡Reserva registrada!' : '¡Pago recibido!' ?>
+                <?= $isPaid ? '¡Pago confirmado!' : '¡Reserva registrada!' ?>
             </h1>
             <p class="sc-sub">
                 <?php if ($isCash): ?>
                     Tu reserva está <strong>pendiente de confirmación</strong>.
                     Un agente la revisará y te contactará a <strong><?= $email ?></strong> para coordinar el servicio.
                 <?php else: ?>
-                    Tu pago fue procesado. La reserva está <strong>pendiente de confirmación</strong>
-                    por nuestro equipo. Recibirás un correo a <strong><?= $email ?></strong>.
+                    Nuestro equipo revisará tu reserva y te contactará a <strong><?= $email ?></strong>.
                 <?php endif; ?>
             </p>
 
@@ -423,8 +414,10 @@ if ($children > 0)
                 <div class="sc-row">
                     <span class="sc-dl">Estado de pago</span>
                     <span class="sc-dv">
-                        <?php if ($paymentStatus === 'paid'): ?>
+                        <?php if ($isPaid): ?>
                             <span class="sc-badge sc-badge-paid"><i class="fas fa-check-circle"></i> Pagado</span>
+                        <?php elseif ($paymentStatus === 'refunded'): ?>
+                            <span class="sc-badge sc-badge-pending">Reembolsado</span>
                         <?php else: ?>
                             <span class="sc-badge sc-badge-pending"><i class="fas fa-clock"></i>
                                 <?= $isCash ? 'Pendiente (efectivo)' : 'Pendiente de verificación' ?>
@@ -457,8 +450,14 @@ if ($children > 0)
                 <div class="sc-notice sc-notice-paypal">
                     <i class="fab fa-paypal"></i>
                     <span>
-                        <strong>Pago recibido vía PayPal</strong>
-                        Hemos registrado tu pago. Un agente confirmará tu reserva en breve.
+                        <?php if ($isPaid): ?>
+                            <strong>Pago confirmado vía PayPal</strong>
+                        <?php elseif ($paymentStatus === 'refunded'): ?>
+                            <strong>Pago reembolsado</strong>
+                        <?php else: ?>
+                            <strong>Pago pendiente de verificación</strong>
+                            El equipo revisará el estado del pago en PayPal.
+                        <?php endif; ?>
                         Guarda tu referencia <strong><?= $ref ?></strong> para cualquier consulta.
                     </span>
                 </div>
@@ -466,9 +465,11 @@ if ($children > 0)
 
             <!-- Acciones -->
             <div class="sc-actions">
-                <a href="<?= APP_URL ?>/dashboard/bookings" class="sc-btn sc-btn-primary">
-                    <i class="fas fa-list-check"></i> Ver mis reservas
-                </a>
+                <?php if (!empty($_SESSION['logged_in'])): ?>
+                    <a href="<?= APP_URL ?>/dashboard/bookings" class="sc-btn sc-btn-primary">
+                        <i class="fas fa-list-check"></i> Ver mis reservas
+                    </a>
+                <?php endif; ?>
                 <a href="<?= APP_URL ?>/" class="sc-btn sc-btn-outline">
                     <i class="fas fa-home"></i> Inicio
                 </a>
